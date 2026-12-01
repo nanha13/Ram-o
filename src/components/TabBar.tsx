@@ -9,7 +9,7 @@ import { Icon, type NomIcone } from './Icon';
 */
 const onglets: { chemin: string; libelle: string; icone: NomIcone }[] = [
   { chemin: '/', libelle: 'Accueil', icone: 'accueil' },
-  { chemin: '/trajets', libelle: 'Trajets', icone: 'trajets' },
+  { chemin: '/trajets', libelle: 'Trajets', icone: 'carte' },
   { chemin: '/alertes', libelle: 'Alertes', icone: 'alertes' },
   { chemin: '/profil', libelle: 'Profil', icone: 'profil' },
 ];
@@ -23,7 +23,7 @@ export function TabBar() {
             <NavLink to={onglet.chemin} end={onglet.chemin === '/'} className="onglet">
               {({ isActive }) => (
                 <>
-                  <Icon nom={onglet.icone} plein={isActive && onglet.icone !== 'trajets'} />
+                  <Icon nom={onglet.icone} plein={isActive} />
                   <span>{onglet.libelle}</span>
                 </>
               )}

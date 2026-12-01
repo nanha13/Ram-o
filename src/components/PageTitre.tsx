@@ -9,9 +9,10 @@ import { useLocation } from 'react-router-dom';
 interface PageTitreProps {
   titre: string;
   sousTitre?: string;
+  centre?: boolean; // titre plus petit et centré (écran Itinéraire de la maquette)
 }
 
-export function PageTitre({ titre, sousTitre }: PageTitreProps) {
+export function PageTitre({ titre, sousTitre, centre = false }: PageTitreProps) {
   const refTitre = useRef<HTMLHeadingElement>(null);
   const location = useLocation();
 
@@ -26,7 +27,7 @@ export function PageTitre({ titre, sousTitre }: PageTitreProps) {
   }, [titre]);
 
   return (
-    <div className="page-titre">
+    <div className={`page-titre${centre ? ' page-titre--centre' : ''}`}>
       <h1 ref={refTitre} tabIndex={-1}>
         {titre}
       </h1>

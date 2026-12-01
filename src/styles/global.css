@@ -1,6 +1,8 @@
 /*
-  STYLES COMMUNS à tous les écrans.
-  Organisation : base → mise en page → briques (cartes, boutons, étiquettes…) → accessibilité.
+  STYLES COMMUNS à tous les écrans — reproduisent la maquette (docs/maquette.webp).
+  Principe de la maquette : AUCUN contour. Des cartes blanches posées sur un fond blanc chaud,
+  séparées seulement par une ombre douce.
+  Organisation : base → cadre → briques (cartes, boutons, pastilles…) → écrans → réglages d'accessibilité.
 */
 
 /* ===== Base ===== */
@@ -22,7 +24,7 @@ body {
   color: var(--texte);
   font-family: var(--police-texte);
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 h1,
@@ -33,11 +35,12 @@ h3 {
   margin: 0;
 }
 h1 {
-  font-size: 1.75rem;
+  font-size: 2.125rem;
   font-weight: 800;
+  letter-spacing: -0.01em;
 }
 h2 {
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   font-weight: 700;
 }
 h3 {
@@ -47,7 +50,8 @@ h3 {
 p {
   margin: 0;
 }
-ul {
+ul,
+ol {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -55,7 +59,8 @@ ul {
 a {
   color: var(--orange-fonce);
 }
-button {
+button,
+select {
   font: inherit;
   color: inherit;
 }
@@ -64,7 +69,7 @@ img {
   display: block;
 }
 
-/* Contour bien visible quand on navigue au clavier */
+/* Contour bien visible quand on navigue au clavier (seulement au clavier) */
 :focus-visible {
   outline: var(--focus);
   outline-offset: 2px;
@@ -100,8 +105,14 @@ img {
   top: 0.5rem;
 }
 
-/* ===== Mise en page générale ===== */
+.note {
+  font-size: 0.8125rem;
+  color: var(--gris);
+}
+
+/* ===== Cadre de l'application ===== */
 .app {
+  position: relative;
   max-width: var(--largeur-max);
   min-height: 100vh;
   min-height: 100dvh;
@@ -109,15 +120,32 @@ img {
   background: var(--fond);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 0 40px rgba(194, 65, 12, 0.12);
+  overflow-x: clip;
+  box-shadow: 0 0 40px rgba(194, 65, 12, 0.1);
+}
+
+/* Grande vague de l'Accueil */
+.vague {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 13.5rem;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .entete {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 0.25rem;
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem 0.25rem;
+}
+.entete--compacte {
+  padding-bottom: 0;
 }
 .entete__marque {
   display: flex;
@@ -128,12 +156,13 @@ img {
   color: var(--texte);
   font-family: var(--police-titre);
   font-weight: 800;
-  font-size: 1.25rem;
-  letter-spacing: 0.02em;
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
 }
 .entete__logo {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.625rem;
 }
 
 .badge-demo {
@@ -141,30 +170,42 @@ img {
   font-weight: 600;
   color: var(--gris);
   background: var(--blanc);
-  border: 1px solid var(--bordure);
   border-radius: 999px;
   padding: 0.25rem 0.625rem;
   white-space: nowrap;
+  box-shadow: var(--ombre-legere);
 }
 
 .contenu {
+  position: relative;
+  z-index: 1;
   flex: 1;
-  padding: 0.75rem 1rem calc(var(--hauteur-barre) + 1.5rem + env(safe-area-inset-bottom));
+  padding: 0.5rem 1rem calc(var(--hauteur-barre) + 1.5rem + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.375rem;
 }
 
+/* Titre d'écran */
 .page-titre {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.375rem;
 }
 .page-titre h1:focus {
   outline: none; /* le titre reçoit le focus à chaque changement d'écran (pour les lecteurs d'écran) */
 }
 .page-titre p {
-  color: var(--gris);
+  color: var(--texte-doux);
+  font-size: 1.0625rem;
+  max-width: 19rem;
+}
+/* Écran Itinéraire : titre centré, plus petit */
+.page-titre--centre {
+  text-align: center;
+}
+.page-titre--centre h1 {
+  font-size: 1.375rem;
 }
 
 .section {
@@ -187,8 +228,8 @@ img {
   transform: translateX(-50%);
   width: 100%;
   max-width: var(--largeur-max);
-  background: var(--blanc);
-  border-top: 1px solid var(--bordure);
+  background: var(--fond);
+  box-shadow: 0 -1px 0 rgba(31, 31, 31, 0.06), 0 -6px 20px rgba(140, 80, 40, 0.06);
   padding-bottom: env(safe-area-inset-bottom);
   z-index: 10;
 }
@@ -197,59 +238,105 @@ img {
   grid-template-columns: repeat(4, 1fr);
 }
 .onglet {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.125rem;
+  gap: 0.25rem;
   min-height: var(--hauteur-barre);
   min-width: var(--tactile);
   padding: 0.375rem 0.125rem;
-  color: var(--gris);
+  color: var(--texte);
   text-decoration: none;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 500;
   text-align: center;
 }
-/* Onglet actif : couleur + trait + texte en gras (jamais la couleur seule) */
+/* Onglet actif : icône pleine + texte orange en gras (jamais la couleur seule) */
 .onglet[aria-current='page'] {
   color: var(--orange-fonce);
   font-weight: 800;
 }
-.onglet[aria-current='page']::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 22%;
-  right: 22%;
-  height: 3px;
-  border-radius: 0 0 3px 3px;
-  background: var(--orange-fonce);
-}
 
-/* ===== Cartes ===== */
+/* ===== Cartes (aucun contour, seulement une ombre) ===== */
 .carte {
   background: var(--carte);
-  border: 1px solid var(--bordure);
   border-radius: var(--rayon);
   box-shadow: var(--ombre);
   padding: 1rem;
 }
-.carte--alerte {
-  border-left: 4px solid var(--rouge-texte);
+/* Grande carte qui contient un titre et des lignes (« Trafic en temps réel ») */
+.carte--section {
+  background: var(--carte-voile);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 0.75rem 0.875rem;
+}
+.carte--section > h2 {
+  padding: 0 0.375rem;
+}
+.pile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
 }
 
-/* Liste de lignes cliquables à l'intérieur d'une carte */
+/* Ligne avec une grande icône d'état (Accueil, bandeau des trajets) */
+.ligne-etat {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 0.875rem;
+  background: var(--blanc);
+  border-radius: var(--rayon-petit);
+  box-shadow: var(--ombre-legere);
+  color: var(--texte);
+  text-decoration: none;
+}
+.ligne-etat > svg {
+  flex-shrink: 0;
+}
+a.ligne-etat:hover {
+  background: var(--survol);
+}
+.ligne-etat--plate {
+  padding: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.ligne-etat__texte {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.ligne-etat__haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.ligne-etat__titre {
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+.ligne-etat__texte-secondaire {
+  font-size: 0.875rem;
+  color: var(--texte-doux);
+}
+
+/* Liste de lignes cliquables dans une carte (détail d'un itinéraire) */
 .liste-carte {
   background: var(--carte);
-  border: 1px solid var(--bordure);
   border-radius: var(--rayon);
   box-shadow: var(--ombre);
   overflow: hidden;
 }
 .liste-carte > li + li {
-  border-top: 1px solid var(--bordure);
+  border-top: 1px solid var(--separateur);
 }
 .rangee {
   display: flex;
@@ -261,23 +348,23 @@ img {
   text-decoration: none;
 }
 a.rangee:hover {
-  background: var(--creme);
+  background: var(--survol);
 }
 .rangee__texte {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
+  gap: 0.25rem;
+}
+.rangee__texte .etat {
+  align-self: flex-start;
 }
 .rangee__titre {
   font-weight: 700;
 }
-.rangee__sous-titre {
-  font-size: 0.875rem;
-  color: var(--gris);
-}
 .rangee__chevron {
-  color: var(--gris);
+  color: var(--texte);
   flex-shrink: 0;
 }
 
@@ -287,10 +374,10 @@ a.rangee:hover {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: var(--tactile);
+  min-height: 3rem;
   padding: 0.625rem 1.25rem;
   border-radius: 999px;
-  border: 2px solid var(--orange-fonce);
+  border: 0;
   font-weight: 700;
   font-size: 1rem;
   text-decoration: none;
@@ -301,23 +388,32 @@ a.rangee:hover {
 .bouton--principal {
   background: var(--orange-fonce);
   color: var(--blanc);
+  box-shadow: 0 6px 16px rgba(194, 65, 12, 0.28);
 }
 .bouton--principal:hover {
   background: #9a3412;
-  border-color: #9a3412;
 }
 .bouton--secondaire {
   background: var(--blanc);
   color: var(--orange-fonce);
+  box-shadow: var(--ombre-legere);
 }
 .bouton--secondaire:hover {
-  background: var(--creme);
+  background: var(--survol);
 }
 .bouton:active {
   transform: scale(0.98);
 }
 .bouton--large {
   width: 100%;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.actions .bouton {
+  flex: 1 1 9rem;
 }
 
 .lien {
@@ -326,10 +422,13 @@ a.rangee:hover {
   min-height: var(--tactile);
   padding: 0 0.25rem;
   color: var(--orange-fonce);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9375rem;
+  text-decoration: none;
 }
-
+.lien:hover {
+  text-decoration: underline;
+}
 .lien-retour {
   display: inline-flex;
   align-items: center;
@@ -342,16 +441,66 @@ a.rangee:hover {
   align-self: flex-start;
 }
 
-/* ===== Étiquette d'état (rouge / ambre / vert) ===== */
-.etat {
+/* Bouton rond avec une icône seule (inverser départ / arrivée) */
+.bouton-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tactile);
+  height: var(--tactile);
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texte);
+  cursor: pointer;
+}
+.bouton-icone:hover {
+  background: var(--survol);
+}
+
+/* Filtres en pilule (Alertes, Itinéraire) */
+.filtres {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.25rem;
+  margin: -0.25rem;
+  scrollbar-width: none;
+}
+.filtre {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  padding: 0.25rem 0.625rem 0.25rem 0.5rem;
+  min-height: var(--tactile);
+  padding: 0.5rem 1.125rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--blanc);
+  color: var(--texte);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--ombre-legere);
+}
+.filtre[aria-pressed='true'] {
+  background: var(--orange-fonce);
+  color: var(--blanc);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.25);
+}
+
+/* ===== Pastilles d'état (« +10 min », « À l'heure »…) : sans contour ===== */
+.etat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.75rem;
   border-radius: 999px;
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
+  white-space: nowrap;
   flex-shrink: 0;
 }
 .etat--perturbe {
@@ -366,11 +515,43 @@ a.rangee:hover {
   color: var(--vert-texte);
   background: var(--vert-fond);
 }
-html.contraste-renforce .etat {
-  border: 1px solid currentColor;
+.etat--neutre {
+  color: var(--texte);
+  background: var(--neutre-fond);
+}
+.etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
 }
 
-/* ===== Pastille de ligne (M4, RER B…) ===== */
+/* Grande icône d'état, pleine (maquette) */
+.etat-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+}
+.etat-icone svg {
+  width: 100%;
+  height: 100%;
+}
+.etat-icone--perturbe {
+  color: var(--rouge-icone);
+}
+.etat-icone--incertain {
+  color: var(--ambre-icone);
+}
+.etat-icone--ok {
+  color: var(--vert-icone);
+}
+.etat-icone--neutre {
+  color: var(--texte);
+}
+
+/* ===== Pastille de ligne (4, 6, B, 38…) ===== */
 .pastille-ligne {
   display: inline-flex;
   align-items: center;
@@ -381,183 +562,145 @@ html.contraste-renforce .etat {
   border-radius: 0.5rem;
   font-family: var(--police-titre);
   font-weight: 800;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   flex-shrink: 0;
 }
 .pastille-ligne--rer {
   border-radius: 50%;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 .pastilles {
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem;
 }
+.pastilles-item {
+  display: inline-flex;
+}
 
-/* ===== Accueil ===== */
-.trajet {
+/* ===== ACCUEIL ===== */
+
+/* Mes lignes favorites : une seule carte, lignes séparées par un trait très léger */
+.liste-favoris {
+  padding: 0.25rem 1rem;
+}
+.favori {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 0;
+}
+.favori + .favori {
+  border-top: 1px solid var(--separateur);
+}
+.favori__nom {
+  flex: 1;
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+.favori__etoile {
+  display: inline-flex;
+  color: var(--orange);
+  flex-shrink: 0;
+}
+
+/* Accès rapide : 4 tuiles blanches */
+.acces-rapide {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.625rem;
+}
+.tuile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 5.5rem;
+  padding: 0.75rem 0.25rem;
+  background: var(--carte);
+  border-radius: var(--rayon-petit);
+  box-shadow: var(--ombre);
+  color: var(--texte);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.2;
+}
+.tuile svg {
+  color: var(--orange);
+}
+.tuile:hover {
+  background: var(--survol);
+}
+
+/* ===== ALERTES ===== */
+.liste-alertes,
+.liste-cartes {
   display: flex;
   flex-direction: column;
   gap: 0.875rem;
 }
-.trajet__parcours {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-.trajet__stations {
-  display: flex;
-  flex-direction: column;
-  font-weight: 700;
-}
-.trajet__fleche {
-  color: var(--gris);
-  font-weight: 500;
-  font-size: 0.875rem;
-}
-.trajet__horaires {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-  background: var(--creme);
-  border-radius: var(--rayon-petit);
-  padding: 0.75rem;
-}
-.trajet__horaires dt {
-  font-size: 0.8125rem;
-  color: var(--gris);
-}
-.trajet__horaires dd {
-  margin: 0;
-  font-weight: 700;
-  font-size: 1.0625rem;
-}
-.barre {
-  text-decoration: line-through;
-  color: var(--gris);
-  font-weight: 500;
-  font-size: 0.9375rem;
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.actions .bouton {
-  flex: 1 1 10rem;
-}
-
-.station {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.station__entete {
+.alerte-carte {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-}
-.station__icone {
-  color: var(--orange);
-  flex-shrink: 0;
-  margin-top: 0.125rem;
-}
-.station__distance {
-  color: var(--gris);
-  font-size: 0.875rem;
-}
-.ascenseurs > li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.375rem 0.75rem;
-  padding: 0.625rem 0;
-}
-.ascenseurs > li + li {
-  border-top: 1px solid var(--bordure);
-}
-.ascenseur__nom {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-}
-.ascenseur__nom svg {
-  color: var(--orange);
-  flex-shrink: 0;
-}
-.note {
-  font-size: 0.8125rem;
-  color: var(--gris);
-}
-
-/* ===== Alertes ===== */
-.filtres {
-  display: flex;
-  gap: 0.5rem;
-  overflow-x: auto;
-  padding: 0.125rem;
-  margin: -0.125rem;
-}
-.filtre {
-  min-height: var(--tactile);
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  border: 2px solid var(--bordure);
-  background: var(--blanc);
-  color: var(--texte);
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.filtre[aria-pressed='true'] {
-  background: var(--orange-fonce);
-  border-color: var(--orange-fonce);
-  color: var(--blanc);
-  font-weight: 800;
-}
-.compteur {
-  font-size: 0.875rem;
-  color: var(--gris);
-}
-.liste-alertes {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.alerte-resume {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem 0.875rem 1rem 1rem;
   color: var(--texte);
   text-decoration: none;
 }
-.alerte-resume:hover {
-  background: #fffbf7;
+.alerte-carte:hover {
+  background: var(--survol);
 }
-.alerte-resume__corps {
+.alerte-carte > svg {
+  align-self: center;
+  flex-shrink: 0;
+}
+.alerte-carte .etat-icone {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.alerte-carte__corps {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: 0.2rem;
 }
-.alerte-resume__haut {
+.alerte-carte__haut {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.alerte-carte__titre {
+  font-size: 1.0625rem;
+  flex: 1;
+  min-width: 0;
+}
+.alerte-carte__sous-titre {
+  font-size: 0.9375rem;
+}
+.alerte-carte__texte {
+  font-size: 0.9375rem;
+  color: var(--texte-doux);
+}
+.alerte-carte__meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 0.5rem;
   flex-wrap: wrap;
 }
-.alerte-resume__texte {
-  font-size: 0.9375rem;
-  color: var(--gris);
-}
 .vide {
   text-align: center;
-  color: var(--gris);
+  color: var(--texte-doux);
   padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 /* Détail d'une alerte */
@@ -565,6 +708,13 @@ html.contraste-renforce .etat {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+.alerte-resume__haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 .infos {
   display: grid;
@@ -578,7 +728,7 @@ html.contraste-renforce .etat {
   flex-wrap: wrap;
 }
 .infos dt {
-  color: var(--gris);
+  color: var(--texte-doux);
 }
 .infos dd {
   margin: 0;
@@ -592,53 +742,27 @@ html.contraste-renforce .etat {
   gap: 0.375rem;
 }
 
-/* Écrans pas encore codés */
-.bientot {
-  text-align: center;
+/* Liste des ascenseurs d'une station */
+.ascenseurs > li {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
-  padding: 2rem 1rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.75rem;
+  padding: 0.625rem 0;
 }
-.bientot svg {
-  color: var(--orange);
-}
-
-/* ===== Réglage « réduire les animations » ===== */
-/* Activé par le réglage du téléphone OU par le réglage RAMÉO (sprint 3) */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-html.animations-reduites *,
-html.animations-reduites *::before,
-html.animations-reduites *::after {
-  transition-duration: 0.01ms !important;
-  animation-duration: 0.01ms !important;
-  scroll-behavior: auto !important;
-}
-
-.alerte-resume__titre {
-  font-size: 1.0625rem;
-}
-
-/* Dans les listes, l'étiquette d'état se place sous le titre */
-.rangee__texte {
-  gap: 0.25rem;
-}
-.rangee__texte .etat {
-  align-self: flex-start;
+.ascenseurs > li + li {
+  border-top: 1px solid var(--separateur);
 }
 .ascenseur__nom {
+  display: flex;
   align-items: flex-start;
+  gap: 0.5rem;
+  font-weight: 600;
 }
 .ascenseur__nom svg {
+  color: var(--orange);
+  flex-shrink: 0;
   margin-top: 0.125rem;
 }
 .ascenseur__detail {
@@ -646,144 +770,163 @@ html.animations-reduites *::after {
   font-weight: 500;
 }
 
-/* ===== Trajets (sprint 2) ===== */
+/* ===== TRAJETS (écran « Itinéraire ») ===== */
 
-/* Étiquette neutre (grise) : une information, pas un état */
-.etat--neutre {
-  color: var(--texte);
-  background: var(--creme);
-  border: 1px solid var(--bordure);
-}
-.etiquettes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-}
-
-/* Bandeau « Trajets qui évitent… » */
+/* Bandeau quand on vient d'une alerte */
 .bandeau-alerte {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: 0.75rem;
+  background: var(--carte-accent);
 }
 
-/* Formulaire de recherche */
+/* Recherche : deux champs blancs + bouton inverser, puis les filtres */
 .recherche {
   display: flex;
   flex-direction: column;
   gap: 0.875rem;
 }
+.recherche__champs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.recherche__liste {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
 .champ {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.champ select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem 0.5rem 2.75rem;
+  border: 1px solid var(--champ-bord);
+  border-radius: var(--rayon-petit);
+  background: var(--blanc);
+  color: var(--texte);
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: var(--ombre-legere);
+}
+.repere {
+  position: absolute;
+  left: 0.875rem;
+  display: inline-flex;
+  pointer-events: none;
+}
+/* Départ : petit rond noir ; arrivée : repère orange */
+.repere--depart {
+  width: 0.875rem;
+  height: 0.875rem;
+  left: 1rem;
+  border: 3px solid var(--texte);
+  border-radius: 50%;
+}
+.repere--arrivee {
+  color: var(--orange);
+}
+
+/* Plan dessiné */
+.plan {
+  margin: 0;
+}
+.plan svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--rayon);
+}
+.plan--pleine-largeur {
+  margin: 0 -1rem;
+}
+.plan--pleine-largeur svg {
+  border-radius: 0;
+}
+
+/* Cartes d'itinéraire */
+.itineraire {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  color: var(--texte);
+  text-decoration: none;
+}
+.itineraire:hover {
+  background: var(--survol);
+}
+.itineraire > svg {
+  align-self: center;
+  flex-shrink: 0;
+}
+/* « Alternative accessible » : fond pêche pâle et liseré pêche, comme sur la maquette */
+.itineraire--accessible {
+  background: var(--carte-accent);
+  box-shadow: inset 0 0 0 1.5px var(--peche), var(--ombre);
+}
+.itineraire--touche {
+  box-shadow: inset 4px 0 0 var(--rouge-texte), var(--ombre);
+}
+.itineraire__icone {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+.itineraire__corps {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
-.champ label {
-  font-weight: 700;
-  font-size: 0.9375rem;
+.itineraire__etiquette {
+  font-weight: 600;
+  font-size: 1rem;
 }
-.champ select {
-  min-height: var(--tactile);
-  padding: 0.5rem 0.75rem;
-  border: 2px solid var(--bordure);
-  border-radius: var(--rayon-petit);
-  background: var(--blanc);
-  color: var(--texte);
-  font: inherit;
-}
-html.contraste-renforce .champ select {
-  border-color: var(--texte);
-}
-
-/* Interrupteur « Sans escalier » : toute la ligne est cliquable */
-.interrupteur {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  min-height: var(--tactile);
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--bordure);
-  font-weight: 700;
-  cursor: pointer;
-}
-.interrupteur__texte {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-}
-.interrupteur__texte svg {
-  color: var(--orange);
-  flex-shrink: 0;
-  margin-top: 0.125rem;
-}
-.interrupteur__aide {
-  display: block;
-  font-weight: 500;
-}
-.interrupteur input {
-  appearance: none;
-  -webkit-appearance: none;
-  position: relative;
-  flex-shrink: 0;
-  width: 3.25rem;
-  height: 2rem;
-  margin: 0;
-  border-radius: 999px;
-  border: 2px solid var(--gris);
-  background: var(--blanc);
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-/* Le rond se déplace à droite quand c'est activé : la position change, pas seulement la couleur */
-.interrupteur input::before {
-  content: '';
-  position: absolute;
-  top: 0.1875rem;
-  left: 0.1875rem;
-  width: 1.375rem;
-  height: 1.375rem;
-  border-radius: 50%;
-  background: var(--gris);
-  transition: transform 0.15s ease;
-}
-.interrupteur input:checked {
-  background: var(--orange-fonce);
-  border-color: var(--orange-fonce);
-}
-.interrupteur input:checked::before {
-  background: var(--blanc);
-  transform: translateX(1.25rem);
-}
-.interrupteur input:focus-visible {
-  outline: var(--focus);
-  outline-offset: 3px;
-}
-
-/* Carte d'un itinéraire */
 .itineraire__haut {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.625rem;
 }
 .itineraire__duree {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
   font-family: var(--police-titre);
   font-weight: 800;
-  font-size: 1.25rem;
-  white-space: nowrap;
+  font-size: 1.5rem;
+  line-height: 1.1;
 }
-.itineraire__duree .note {
-  font-family: var(--police-texte);
-  font-weight: 600;
-}
-.itineraire__lignes {
+.itineraire__chiffres {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.875rem;
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+}
+.itineraire__chiffres > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.itineraire__chiffres .pastille-ligne {
+  min-width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.8125rem;
+  border-radius: 0.375rem;
+}
+.itineraire__chiffres .pastille-ligne--rer {
+  border-radius: 50%;
+}
+.itineraire__separateur {
+  width: 1px;
+  height: 1.5rem;
+  background: var(--separateur);
 }
 .itineraire__avertissement {
   display: flex;
@@ -800,9 +943,28 @@ html.contraste-renforce .champ select {
   font-size: 0.9375rem;
 }
 
+/* Détail d'un itinéraire : horaires */
+.trajet__horaires {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0;
+  background: var(--carte-accent);
+  border-radius: var(--rayon-petit);
+  padding: 0.75rem;
+}
+.trajet__horaires dt {
+  font-size: 0.8125rem;
+  color: var(--texte-doux);
+}
+.trajet__horaires dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
 /* Étapes d'un itinéraire : une ligne verticale relie les étapes */
 .etapes {
-  list-style: none;
   display: flex;
   flex-direction: column;
 }
@@ -819,7 +981,7 @@ html.contraste-renforce .champ select {
   top: 2.25rem;
   bottom: 0.25rem;
   width: 2px;
-  background: var(--bordure);
+  background: var(--peche);
 }
 .etape--fin {
   padding-bottom: 0;
@@ -860,360 +1022,60 @@ html.contraste-renforce .champ select {
   font-size: 0.9375rem;
 }
 
-/* =====================================================================
-   SPRINT 2 BIS : DESIGN DE LA MAQUETTE (docs/maquette.webp)
-   ===================================================================== */
+/* ===== Écrans pas encore codés ===== */
+.bientot {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+}
+.bientot svg {
+  color: var(--orange);
+}
 
-/* --- Cadre : vagues en décor, en haut à droite --- */
-.app {
-  position: relative;
-  overflow-x: clip;
+/* ===== Réglage « contraste renforcé » : on remet des contours nets ===== */
+html.contraste-renforce .carte,
+html.contraste-renforce .ligne-etat,
+html.contraste-renforce .tuile,
+html.contraste-renforce .filtre,
+html.contraste-renforce .liste-carte,
+html.contraste-renforce .bouton--secondaire,
+html.contraste-renforce .champ select {
+  border: 2px solid var(--texte);
+  box-shadow: none;
 }
-.decor {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 62%;
-  height: 7.5rem;
-  pointer-events: none;
-  z-index: 0;
+html.contraste-renforce .etat {
+  border: 1px solid currentColor;
 }
-.entete,
-.contenu {
-  position: relative;
-  z-index: 1;
-}
-.badge-demo {
-  box-shadow: 0 1px 4px rgba(31, 31, 31, 0.08);
-}
-html.contraste-renforce .decor {
+html.contraste-renforce .vague {
   display: none;
 }
 
-/* --- Titres d'écran plus grands, comme sur la maquette --- */
-.page-titre h1 {
-  font-size: 2rem;
+/* ===== Réglage « réduire les animations » ===== */
+/* Activé par le réglage du téléphone OU par le réglage RAMÉO (sprint 3) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.animations-reduites *,
+html.animations-reduites *::before,
+html.animations-reduites *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
-/* --- Barre d'onglets : icône pleine pour l'onglet actif --- */
-.onglet {
-  font-size: 0.8125rem;
-}
-
-/* --- Boutons en pilule avec ombre douce --- */
-.bouton--principal {
-  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.25);
-}
-
-/* --- Grande icône d'état (rond coloré) --- */
-.etat-icone {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.etat-icone--perturbe {
-  color: var(--rouge-texte);
-  background: var(--rouge-fond);
-}
-.etat-icone--incertain {
-  color: var(--ambre-texte);
-  background: var(--ambre-fond);
-}
-.etat-icone--ok {
-  color: var(--vert-texte);
-  background: var(--vert-fond);
-}
-
-/* Rond pêche pour une icône de marque (Accès rapide, cartes d'itinéraire) */
-.icone-ronde {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: var(--peche);
-  color: var(--orange-fonce);
-  flex-shrink: 0;
-}
-
-/* --- Bloc teinté à l'intérieur d'une carte (maquette : « Trafic global fluide ») --- */
-.bloc {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem;
-  border-radius: var(--rayon-petit);
-  background: var(--teinte);
-  border: 1px solid var(--bordure);
-  color: var(--texte);
-  text-decoration: none;
-}
-a.bloc:hover {
-  background: var(--creme);
-}
-.bloc__texte {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-}
-.bloc__titre {
-  font-weight: 700;
-}
-.bloc__haut {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-.carte--pile {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-  padding: 0.75rem;
-}
-
-/* --- Accueil : trajet du matin dans le bloc trafic --- */
-.trajet-matin {
-  align-items: flex-start;
+/* Titre + pastille : la pastille passe sous le titre s'il n'y a pas la place */
+.alerte-carte__haut {
   flex-wrap: wrap;
 }
-.trajet-matin .trajet__horaires {
-  background: var(--blanc);
-  margin-top: 0.25rem;
-}
-.trajet-matin .actions {
-  margin-top: 0.375rem;
-}
-
-/* --- Accueil : lignes favorites --- */
-.favori {
-  min-height: 3.5rem;
-}
-.favori__nom {
-  flex: 1;
-  font-weight: 700;
-}
-.favori__etoile {
-  color: var(--orange);
-  flex-shrink: 0;
-  display: inline-flex;
-}
-
-/* --- Accueil : Accès rapide (grille de tuiles) --- */
-.acces-rapide {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.5rem;
-}
-.tuile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  min-height: 5.25rem;
-  padding: 0.625rem 0.25rem;
-  background: var(--carte);
-  border: 1px solid var(--bordure);
-  border-radius: var(--rayon-petit);
-  box-shadow: var(--ombre);
-  color: var(--texte);
-  text-decoration: none;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-align: center;
-  line-height: 1.2;
-}
-.tuile svg {
-  color: var(--orange-fonce);
-}
-.tuile:hover {
-  background: var(--teinte);
-}
-
-/* --- Alertes : carte avec grande icône à gauche --- */
-.alerte-carte {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  color: var(--texte);
-  text-decoration: none;
-}
-.alerte-carte:hover {
-  background: var(--teinte);
-}
-.alerte-carte .rangee__chevron {
-  align-self: center;
-}
-.alerte-carte__meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-.alerte-carte__meta .pastille-ligne {
-  min-width: 1.5rem;
-  height: 1.5rem;
-  font-size: 0.75rem;
-  border-radius: 0.375rem;
-}
-.alerte-carte__meta .pastille-ligne--rer {
-  border-radius: 50%;
-}
-
-/* --- Trajets : recherche façon maquette --- */
-.recherche__champs {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.recherche__liste {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.champ--repere {
-  display: grid;
-  grid-template-columns: 1.5rem 1fr;
-  align-items: center;
-  column-gap: 0.5rem;
-}
-.champ--repere label {
-  grid-column: 2;
-  font-size: 0.8125rem;
-  color: var(--gris);
-}
-.champ--repere .repere {
-  grid-row: 2;
-  grid-column: 1;
-  display: inline-flex;
-  justify-content: center;
-}
-.champ--repere select {
-  grid-row: 2;
-  grid-column: 2;
-  width: 100%;
-}
-.repere--depart {
-  color: var(--vert-texte);
-}
-.repere--arrivee {
-  color: var(--orange-fonce);
-}
-.bouton-icone {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--tactile);
-  height: var(--tactile);
-  flex-shrink: 0;
-  border: 2px solid var(--bordure);
-  border-radius: 50%;
-  background: var(--blanc);
-  color: var(--orange-fonce);
-  cursor: pointer;
-}
-.bouton-icone:hover {
-  background: var(--creme);
-}
-.filtre {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-}
-
-/* --- Trajets : plan dessiné --- */
-.plan {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-}
-.plan svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: var(--rayon);
-  border: 1px solid var(--bordure);
-}
-
-/* --- Trajets : cartes d'itinéraire --- */
-.itineraire {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  color: var(--texte);
-  text-decoration: none;
-}
-.itineraire:hover {
-  background: var(--teinte);
-}
-.itineraire .rangee__chevron {
-  align-self: center;
-}
-.carte--accent {
-  border: 2px solid var(--peche);
-  background: var(--teinte);
-}
-.itineraire__etiquette {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--orange-fonce);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.itineraire__nom {
-  font-size: 1rem;
-}
-.itineraire__chiffres {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.375rem 0.875rem;
-  font-size: 0.875rem;
-}
-.itineraire__chiffres > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-.itineraire__chiffres svg {
-  color: var(--gris);
-}
-.itineraire__duree-grande {
-  font-family: var(--police-titre);
-  font-weight: 800;
-  font-size: 1.375rem;
-  line-height: 1.1;
-}
-.itineraire__duree-grande .note {
-  font-family: var(--police-texte);
-  font-weight: 600;
-  margin-left: 0.375rem;
-}
-.trajet__ligne {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  font-size: 0.9375rem;
-}
-.bloc__haut > :first-child {
-  flex: 1;
-  min-width: 0;
-}
-.filtres {
-  scrollbar-width: none;
-}
-.filtre {
-  padding: 0.5rem 0.875rem;
+.alerte-carte__titre {
+  flex: 1 1 10rem;
 }

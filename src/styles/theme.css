@@ -1,32 +1,42 @@
 /*
-  CHARTE GRAPHIQUE RAMÉO (Baptiste)
+  CHARTE GRAPHIQUE RAMÉO (Baptiste) + rendu de la maquette (docs/maquette.webp)
   Toutes les couleurs, polices et tailles sont rangées ici dans des « variables ».
   Pour changer une couleur partout dans l'application, on la change une seule fois ici.
 */
 :root {
   /* --- Couleurs de la marque --- */
   --orange: #f97336;        /* décors et icônes uniquement (pas pour du texte sur fond clair) */
-  --orange-fonce: #c2410c;  /* boutons et liens : contraste 4,85:1 sur crème, 5,2:1 sur blanc */
+  --orange-fonce: #c2410c;  /* boutons et liens : contraste 5,2:1 sur blanc */
   --texte: #1f1f1f;         /* noir de la charte */
+  --texte-doux: #4a4a4a;    /* sous-titres et descriptions (reste lisible même sur la vague pêche) */
   --peche: #ffdcc6;
-  --creme: #fff6ed;         /* fond de l'application */
-  --gris: #6b6b6b;          /* texte secondaire : 5:1 sur crème (ne pas l'utiliser sur la pêche) */
+  --creme: #fff6ed;
+  --gris: #6b6b6b;          /* petites notes : 5:1 sur fond clair (ne pas l'utiliser sur la pêche) */
   --blanc: #ffffff;
 
   /* --- Couleurs d'état (séparées de la marque, toujours avec icône + texte) --- */
   --rouge-texte: #b42318;   /* perturbation */
-  --rouge-fond: #fdecea;
+  --rouge-fond: #fde7e3;
+  --rouge-icone: #d9381e;   /* grand triangle plein */
   --ambre-texte: #854d0e;   /* information incertaine */
-  --ambre-fond: #fef3c7;
+  --ambre-fond: #fdf0cf;
+  --ambre-icone: #d68a00;   /* grande horloge */
   --vert-texte: #166534;    /* fonctionne */
-  --vert-fond: #e7f6ec;
+  --vert-fond: #e3f4e7;
+  --vert-icone: #2e9b4f;    /* grand rond plein */
+  --neutre-fond: #f1ece7;
 
-  /* --- Surfaces et bordures --- */
-  --fond: var(--creme);
-  --carte: var(--blanc);
-  --bordure: #f5e1d1;
-  --teinte: #fff8f2;        /* blocs teintés à l'intérieur des cartes (maquette) */
-  --ombre: 0 1px 2px rgba(31, 31, 31, 0.04), 0 6px 18px rgba(194, 65, 12, 0.08);
+  /* --- Surfaces (maquette : aucun contour, seulement des ombres douces) --- */
+  --fond: #fcf6f1;          /* blanc chaud de la maquette */
+  --carte: #ffffff;
+  --carte-voile: rgba(255, 251, 248, 0.86); /* grande carte « Trafic en temps réel », un peu transparente */
+  --carte-accent: #fff3ea;  /* « Alternative accessible », bandeau d'alerte */
+  --survol: #fff8f3;
+  --separateur: #f2e8e0;    /* trait très léger entre deux lignes d'une même carte */
+  --champ-bord: #eee3da;    /* bord très léger des champs de saisie */
+  --bordure: #f2e8e0;
+  --ombre: 0 1px 2px rgba(120, 60, 20, 0.04), 0 8px 24px rgba(120, 60, 20, 0.08);
+  --ombre-legere: 0 1px 2px rgba(120, 60, 20, 0.05), 0 3px 10px rgba(120, 60, 20, 0.06);
 
   /* --- Polices --- */
   --police-titre: 'Montserrat', system-ui, sans-serif;
@@ -36,7 +46,7 @@
   --largeur-max: 480px;     /* largeur maximale de l'appli sur ordinateur */
   --tactile: 2.75rem;       /* 44 px : taille minimale d'une zone tactile */
   --rayon: 1.25rem;
-  --rayon-petit: 0.875rem;
+  --rayon-petit: 1rem;
   --hauteur-barre: 4.25rem; /* hauteur de la barre d'onglets */
   --focus: 3px solid #1f1f1f;
 }
@@ -45,13 +55,18 @@
 html.contraste-renforce {
   --orange-fonce: #9a3412;
   --gris: #1f1f1f;
-  --bordure: #1f1f1f;
+  --texte-doux: #1f1f1f;
   --fond: #ffffff;
-  --teinte: #ffffff;
+  --carte-voile: #ffffff;
+  --carte-accent: #ffffff;
+  --separateur: #1f1f1f;
+  --champ-bord: #1f1f1f;
+  --bordure: #1f1f1f;
   --rouge-texte: #8a1c12;
   --ambre-texte: #6b3a07;
   --vert-texte: #0f4d27;
   --ombre: none;
+  --ombre-legere: none;
 }
 
 /* ---------- Réglage « texte plus grand » ---------- */

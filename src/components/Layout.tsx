@@ -1,28 +1,34 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import { TabBar } from './TabBar';
 
 /*
-  CADRE COMMUN à tous les écrans :
+  CADRE COMMUN à tous les écrans (forme : maquette docs/maquette.webp) :
   - lien « Aller au contenu » (pour la navigation au clavier)
-  - vagues orange en décor, en haut à droite (comme sur la maquette)
-  - en-tête avec le logo et le badge « Démo · données fictives »
+  - sur l'Accueil seulement : la grande vague orange et le logo RAMÉO
+  - partout : le badge « Démo · données fictives » en haut à droite
   - zone de contenu (<Outlet /> = l'écran actuel)
   - barre d'onglets en bas
 */
 export function Layout() {
+  const surAccueil = useLocation().pathname === '/';
+
   return (
     <div className="app">
       <a href="#contenu" className="lien-evitement">
         Aller au contenu
       </a>
 
-      <Vagues />
+      {surAccueil && <Vague />}
 
-      <header className="entete">
-        <Link to="/" className="entete__marque" aria-label="RAMÉO, retour à l’accueil">
-          <img src="/logo.png" alt="" className="entete__logo" width={36} height={36} />
-          <span aria-hidden="true">RAMÉO</span>
-        </Link>
+      <header className={`entete${surAccueil ? '' : ' entete--compacte'}`}>
+        {surAccueil ? (
+          <Link to="/" className="entete__marque" aria-label="RAMÉO, accueil">
+            <img src="/logo.png" alt="" className="entete__logo" width={40} height={40} />
+            <span aria-hidden="true">RAMÉO</span>
+          </Link>
+        ) : (
+          <span />
+        )}
         <span className="badge-demo">Démo · données fictives</span>
       </header>
 
@@ -35,12 +41,24 @@ export function Layout() {
   );
 }
 
-/* Décor : deux vagues (pêche et orange). aria-hidden = ignoré par les lecteurs d'écran. */
-function Vagues() {
+/* Décor de l'Accueil : une vague pêche → orange qui descend de la droite. */
+function Vague() {
   return (
-    <svg className="decor" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d="M300 0v140C230 135 190 95 160 55 140 28 115 8 80 0z" fill="#FFDCC6" />
-      <path d="M300 0v92C250 88 222 62 200 34 188 18 178 6 165 0z" fill="#F97336" />
+    <svg className="vague" viewBox="0 0 390 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="vague-peche" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0.2" stopColor="#FFDCC6" stopOpacity="0" />
+          <stop offset="0.4" stopColor="#FFDCC6" />
+          <stop offset="1" stopColor="#FDB48C" />
+        </linearGradient>
+        <linearGradient id="vague-orange" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0.3" stopColor="#F97336" stopOpacity="0" />
+          <stop offset="0.6" stopColor="#FB8A50" />
+          <stop offset="1" stopColor="#F97336" />
+        </linearGradient>
+      </defs>
+      <path d="M390 40C362 150 300 222 60 270L390 300z" fill="url(#vague-peche)" />
+      <path d="M390 120C360 205 305 250 130 284L390 300z" fill="url(#vague-orange)" />
     </svg>
   );
 }

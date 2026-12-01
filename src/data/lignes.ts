@@ -15,6 +15,13 @@ export const lignes: Ligne[] = [
 /** Lignes favorites de l'utilisateur de démonstration. */
 export const lignesFavorites: string[] = ['m4', 'm6', 'rerb'];
 
+/** Nom court affiché dans les listes, comme sur la maquette : « Ligne 4 », « RER B », « Bus 38 ». */
+export function nomCourt(ligneId: string): string {
+  const ligne = trouverLigne(ligneId);
+  if (!ligne) return '';
+  return ligne.mode === 'metro' ? `Ligne ${ligne.numero}` : ligne.nom;
+}
+
 /** Retrouve une ligne à partir de son identifiant. */
 export function trouverLigne(id: string): Ligne | undefined {
   return lignes.find((ligne) => ligne.id === id);

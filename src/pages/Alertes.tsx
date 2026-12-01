@@ -1,10 +1,9 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { alertes } from '../data/alertes';
+import { alertes, estEnCours, sousTitreAlerte, titreCourt } from '../data/alertes';
 import { lignesFavorites } from '../data/lignes';
 import type { Alerte } from '../data/types';
 import { EtatIcone, EtatTag, texteCourtAlerte, texteEtatAlerte } from '../components/EtatTag';
 import { Icon } from '../components/Icon';
-import { LigneBadges } from '../components/LigneBadge';
 import { PageTitre } from '../components/PageTitre';
 
 /*
@@ -44,7 +43,7 @@ export function Alertes() {
 
   return (
     <>
-      <PageTitre titre="Alertes" sousTitre="Perturbations, retards et ascenseurs sur le réseau." />
+      <PageTitre titre="Alertes" sousTitre="Toutes les informations importantes sur le réseau en temps réel." />
 
       <div className="section">
         <div className="filtres" role="group" aria-label="Filtrer les alertes">
@@ -62,7 +61,7 @@ export function Alertes() {
         </div>
 
         {/* role="status" : le lecteur d'écran annonce le nombre de résultats à chaque changement de filtre */}
-        <p className="compteur" role="status">
+        <p className="visually-hidden" role="status">
           {resultat.length} alerte{resultat.length > 1 ? 's' : ''}
         </p>
 
@@ -82,25 +81,34 @@ export function Alertes() {
   );
 }
 
-/* Carte d'une alerte : grande icône d'état à gauche, comme sur la maquette. */
+/*
+  Carte d'une alerte, comme sur la maquette :
+  grande icône à gauche, titre court + pastille à droite, heure, description.
+  Pour les ascenseurs, l'icône est un fauteuil roulant : la pastille garde alors sa petite icône d'état.
+*/
 function CarteAlerte({ alerte }: { alerte: Alerte }) {
+  const estAscenseur = alerte.type === 'ascenseur';
+  const sousTitre = sousTitreAlerte(alerte);
   return (
     <Link to={`/alertes/${alerte.id}`} className="carte alerte-carte">
-      <EtatIcone etat={alerte.etat} />
-      <div className="alerte-resume__corps">
-        <div className="bloc__haut">
-          <h2 className="alerte-resume__titre">{alerte.titre}</h2>
-          <EtatTag etat={alerte.etat} texte={texteEtatAlerte(alerte)} texteCourt={texteCourtAlerte(alerte)} />
+      <EtatIcone etat={alerte.etat} icone={estAscenseur ? 'accessible' : undefined} />
+      <div className="alerte-carte__corps">
+        <div className="alerte-carte__haut">
+          <h2 className="alerte-carte__titre">{titreCourt(alerte)}</h2>
+          <EtatTag
+            etat={alerte.etat}
+            texte={texteEtatAlerte(alerte)}
+            texteCourt={texteCourtAlerte(alerte)}
+            sansIcone={!estAscenseur}
+          />
         </div>
-        <p className="alerte-carte__meta note">
-          <LigneBadges ligneIds={alerte.lignes} />
-          <span>Depuis {alerte.depuis}</span>
+        {sousTitre && <p className="alerte-carte__sous-titre">{sousTitre}</p>}
+        <p className="note">
+          {estEnCours(alerte) ? 'Aujourd’hui' : 'Ce soir'} à {alerte.depuis}
         </p>
-        <p className="alerte-resume__texte">{alerte.resume}</p>
+        <p className="alerte-carte__texte">{alerte.resume}</p>
       </div>
-      <span className="rangee__chevron">
-        <Icon nom="chevron" taille={20} />
-      </span>
+      <Icon nom="chevron" taille={20} />
     </Link>
   );
 }

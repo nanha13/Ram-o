@@ -52,13 +52,20 @@ avec une attention particulière aux personnes à mobilité réduite (PMR).
 - Navigation : barre du bas à **4 onglets : Accueil, Trajets, Alertes, Profil**.
 
 ## Maquette (référence visuelle)
-- `docs/maquette.webp` : à suivre pour la forme (fond crème à vagues orange, cartes blanches très arrondies,
-  grandes icônes d'état à gauche, pastilles de retard, étoiles des favoris, grille « Accès rapide »).
+- `docs/maquette.webp` : à reproduire **à l'identique**. Règles clés :
+  - **aucun contour** sur les cartes, pastilles et boutons : seulement des ombres douces (`--ombre`, `--ombre-legere`) ;
+  - fond blanc chaud `--fond` ; grande vague orange **uniquement sur l'Accueil** ;
+  - logo + « RAMÉO » seulement sur l'Accueil ; les autres écrans commencent par leur titre ;
+  - grandes icônes d'état **pleines** (triangle rouge, horloge ambre, rond vert) à gauche des cartes ;
+  - pastilles de retard sans contour (« +10 min », « À l'heure »), étoiles orange des favoris ;
+  - écran Trajets = « Itinéraire » de la maquette : titre centré, champs, filtres en pilule, plan pleine largeur,
+    cartes « Trajet recommandé » / « Alternative accessible ».
 - Écarts décidés avec l'équipe :
   - boutons et textes en **orange foncé `#C2410C`** (l'orange vif de la maquette n'a pas assez de contraste) ;
   - onglet **Trajets** (pas « Carte ») ; le plan est un **dessin simplifié** (SVG), pas une vraie carte ;
   - **pas d'Entraide** ; le logo est `public/logo.png` (celui de la maquette n'est plus à jour) ;
-  - la cloche et les exemples de notifications arrivent au sprint 3.
+  - la cloche et les exemples de notifications arrivent au sprint 3 (le badge « Démo » est à la place de la cloche) ;
+  - les pastilles gardent une petite icône quand aucune grande icône d'état n'est à côté (règle « icône + texte »).
 
 ## Accessibilité (obligatoire)
 - Contraste du texte **≥ 4,5:1**.

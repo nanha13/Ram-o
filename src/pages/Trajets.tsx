@@ -1,5 +1,5 @@
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { trouverAlerte } from '../data/alertes';
+import { titreCourt, trouverAlerte } from '../data/alertes';
 import {
   ajouterMinutes,
   alerteTrafic,
@@ -9,20 +9,19 @@ import {
   heureDepartDemo,
   lignesDeLItineraire,
   minutesDeMarche,
-  nombreChangements,
   rechercherItineraires,
 } from '../data/itineraires';
 import { stations } from '../data/stations';
 import type { Alerte, Itineraire } from '../data/types';
-import { EtatTag, texteEtatAlerte } from '../components/EtatTag';
+import { EtatIcone, EtatTag, texteCourtAlerte, texteEtatAlerte } from '../components/EtatTag';
 import { Icon } from '../components/Icon';
-import { LigneBadges } from '../components/LigneBadge';
+import { LigneBadge } from '../components/LigneBadge';
 import { PageTitre } from '../components/PageTitre';
 import { PlanTrajet } from '../components/PlanTrajet';
 import { TagAcces } from '../components/TagAcces';
 
 /*
-  ÉCRAN TRAJETS : itinéraires alternatifs, dont trajets sans escalier.
+  ÉCRAN TRAJETS (« Itinéraire » sur la maquette) : itinéraires alternatifs, dont trajets sans escalier.
 
   Tous les choix sont rangés dans l'adresse, par exemple :
     /trajets?de=denfert&vers=strasbourg-sd&sans-escalier=1&alerte=a1
@@ -71,39 +70,32 @@ export function Trajets() {
     return dureeTotale(a) - dureeTotale(b);
   });
 
-  // 2. Avec « Sans escalier », on sépare ceux qui sont possibles de ceux qu'on masque.
+  // 2. Avec « Accessible » (sans escalier), on sépare ceux qui sont possibles de ceux qu'on masque.
   const affiches = sansEscalier ? trouves.filter((it) => bilanAcces(it).possible) : trouves;
   const masques = sansEscalier ? trouves.filter((it) => !bilanAcces(it).possible) : [];
-
-  const memeStation = departId === arriveeId;
 
   // 3. Étiquettes de la maquette : « Trajet recommandé » (le 1er)
   //    et « Alternative accessible » (le 1er faisable sans escalier, s'il n'est pas déjà le 1er).
   const recommande = affiches[0];
   const alternative = affiches.find((it) => bilanAcces(it).possible);
-  function etiquetteDe(it: Itineraire): string | undefined {
-    if (it === recommande) return 'Trajet recommandé';
-    if (it === alternative) return 'Alternative accessible';
-    return undefined;
-  }
+
+  const memeStation = departId === arriveeId;
 
   return (
     <>
-      <PageTitre titre="Trajets" sousTitre="Itinéraires alternatifs, dont trajets sans escalier." />
+      <PageTitre titre="Itinéraire" centre />
 
       {alerte && <BandeauAlerte alerte={alerte} onFermer={() => changer('alerte', null)} />}
 
       {/* ----- Recherche ----- */}
-      <form className="carte recherche" onSubmit={(e) => e.preventDefault()} aria-label="Rechercher un trajet">
+      <form className="recherche" onSubmit={(e) => e.preventDefault()} aria-label="Rechercher un itinéraire">
         <div className="recherche__champs">
           <div className="recherche__liste">
-            <div className="champ champ--repere">
-              <label htmlFor="depart">Départ</label>
-              <span className="repere repere--depart" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 16 16">
-                  <circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="3" />
-                </svg>
-              </span>
+            <div className="champ">
+              <span className="repere repere--depart" aria-hidden="true" />
+              <label htmlFor="depart" className="visually-hidden">
+                Départ
+              </label>
               <select id="depart" value={departId} onChange={(e) => changer('de', e.target.value)}>
                 {stationsTriees.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -112,11 +104,13 @@ export function Trajets() {
                 ))}
               </select>
             </div>
-            <div className="champ champ--repere">
-              <label htmlFor="arrivee">Arrivée</label>
+            <div className="champ">
               <span className="repere repere--arrivee" aria-hidden="true">
-                <Icon nom="position" taille={20} />
+                <Icon nom="position" taille={20} plein />
               </span>
+              <label htmlFor="arrivee" className="visually-hidden">
+                Arrivée
+              </label>
               <select id="arrivee" value={arriveeId} onChange={(e) => changer('vers', e.target.value)}>
                 {stationsTriees.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -127,41 +121,51 @@ export function Trajets() {
             </div>
           </div>
 
-          {/* Inverser départ et arrivée (bouton avec icône seule : il a donc un label) */}
+          {/* Bouton avec une icône seule : il a donc un label pour les lecteurs d'écran */}
           <button type="button" className="bouton-icone" onClick={inverser} aria-label="Inverser le départ et l’arrivée">
-            <Icon nom="inverser" taille={20} />
+            <Icon nom="inverser" taille={22} />
           </button>
         </div>
 
-        <label className="interrupteur">
-          <span className="interrupteur__texte">
-            <Icon nom="accessible" taille={20} />
-            <span>
-              Sans escalier
-              <span className="note interrupteur__aide">Uniquement des trajets avec ascenseurs ou de plain-pied</span>
-            </span>
-          </span>
-          <input
-            type="checkbox"
-            role="switch"
-            checked={sansEscalier}
-            onChange={(e) => changer('sans-escalier', e.target.checked ? '1' : null)}
-          />
-        </label>
+        {/* Choix du type de trajet (aria-pressed = bouton enfoncé ou non) */}
+        <div className="filtres" role="group" aria-label="Type de trajet">
+          <button
+            type="button"
+            className="filtre"
+            aria-pressed={!sansEscalier}
+            onClick={() => changer('sans-escalier', null)}
+          >
+            <Icon nom="train" taille={18} />
+            Tous les trajets
+          </button>
+          <button
+            type="button"
+            className="filtre"
+            aria-pressed={sansEscalier}
+            onClick={() => changer('sans-escalier', '1')}
+          >
+            <Icon nom="accessible" taille={18} />
+            Accessible
+          </button>
+        </div>
       </form>
 
       {/* ----- Résultats ----- */}
       <section className="section" aria-labelledby="titre-resultats">
-        <h2 id="titre-resultats">Itinéraires proposés</h2>
+        <h2 id="titre-resultats" className="visually-hidden">
+          Itinéraires proposés
+        </h2>
 
         {/* role="status" : le lecteur d'écran annonce le nombre de résultats à chaque changement */}
-        <p className="compteur" role="status">
+        <p className="visually-hidden" role="status">
           {memeStation
             ? 'Le départ et l’arrivée sont identiques.'
             : `${affiches.length} itinéraire${affiches.length > 1 ? 's' : ''}${sansEscalier ? ' sans escalier' : ''}`}
         </p>
 
-        {memeStation ? null : trouves.length === 0 ? (
+        {memeStation ? (
+          <p className="carte vide">Le départ et l’arrivée sont identiques.</p>
+        ) : trouves.length === 0 ? (
           <div className="carte vide">
             <p>Pas d’itinéraire de démonstration pour ce trajet.</p>
             <p>Essayez Denfert-Rochereau → Strasbourg-Saint-Denis.</p>
@@ -184,17 +188,17 @@ export function Trajets() {
               <p className="carte vide">Aucun itinéraire sans escalier n’est possible pour le moment.</p>
             ) : (
               <>
-                {/* Plan dessiné du trajet recommandé (le premier de la liste) */}
-                <PlanTrajet itineraire={affiches[0]} />
+                {/* Plan dessiné du trajet recommandé, sur toute la largeur */}
+                <PlanTrajet itineraire={recommande} pleineLargeur />
 
-                <ul className="liste-alertes">
+                <ul className="liste-cartes">
                   {affiches.map((it) => (
                     <li key={it.id}>
                       <CarteItineraire
                         itineraire={it}
                         lien={`/trajets/${it.id}${location.search}`}
                         touche={alerte ? estTouchePar(it, alerte) : false}
-                        etiquette={etiquetteDe(it)}
+                        type={it === recommande ? 'recommande' : it === alternative ? 'accessible' : 'autre'}
                       />
                     </li>
                   ))}
@@ -213,85 +217,85 @@ export function Trajets() {
 /* ---------- Bandeau : on cherche un trajet qui évite une alerte ---------- */
 function BandeauAlerte({ alerte, onFermer }: { alerte: Alerte; onFermer: () => void }) {
   return (
-    <div className="carte carte--alerte bandeau-alerte">
-      <div className="alerte-resume__haut">
-        <LigneBadges ligneIds={alerte.lignes} />
-        <EtatTag etat={alerte.etat} texte={texteEtatAlerte(alerte)} />
+    <div className="carte bandeau-alerte">
+      <div className="ligne-etat ligne-etat--plate">
+        <EtatIcone etat={alerte.etat} />
+        <span className="ligne-etat__texte">
+          <span className="ligne-etat__haut">
+            <span className="ligne-etat__titre">Trajets qui évitent</span>
+            <EtatTag etat={alerte.etat} texte={texteEtatAlerte(alerte)} texteCourt={texteCourtAlerte(alerte)} sansIcone />
+          </span>
+          <span className="ligne-etat__texte-secondaire">{titreCourt(alerte)}</span>
+        </span>
       </div>
-      <p>
-        Trajets qui évitent : <strong>{alerte.titre}</strong>
-      </p>
-      <p className="note">Les itinéraires qui ne passent pas par cette alerte sont affichés en premier.</p>
       <div className="actions">
         <Link to={`/alertes/${alerte.id}`} className="bouton bouton--secondaire">
           Voir l’alerte
         </Link>
         <button type="button" className="bouton bouton--secondaire" onClick={onFermer}>
-          Ne plus tenir compte de l’alerte
+          Ignorer l’alerte
         </button>
       </div>
     </div>
   );
 }
 
-/* ---------- Carte d'un itinéraire ---------- */
+/* ---------- Carte d'un itinéraire (maquette : « Trajet recommandé », « Alternative accessible ») ---------- */
 interface CarteItineraireProps {
   itineraire: Itineraire;
   lien: string;
-  touche: boolean;     // vrai si l'itinéraire passe par l'alerte du bandeau
-  etiquette?: string;  // « Trajet recommandé » ou « Alternative accessible »
+  touche: boolean; // vrai si l'itinéraire passe par l'alerte du bandeau
+  type: 'recommande' | 'accessible' | 'autre';
 }
 
-function CarteItineraire({ itineraire: it, lien, touche, etiquette }: CarteItineraireProps) {
+function CarteItineraire({ itineraire: it, lien, touche, type }: CarteItineraireProps) {
   const duree = dureeTotale(it);
   const marche = minutesDeMarche(it);
-  const changements = nombreChangements(it);
   const trafic = alerteTrafic(it);
   const acces = bilanAcces(it);
-  const accessible = etiquette === 'Alternative accessible';
 
+  const etiquette = { recommande: 'Trajet recommandé', accessible: 'Alternative accessible', autre: it.nom }[type];
   const classes = ['carte', 'itineraire'];
-  if (touche) classes.push('carte--alerte');
-  else if (accessible) classes.push('carte--accent');
+  if (type === 'accessible') classes.push('itineraire--accessible');
+  if (touche) classes.push('itineraire--touche');
 
   return (
     <Link to={lien} className={classes.join(' ')}>
-      <span className="icone-ronde">
-        <Icon nom={accessible ? 'accessible' : 'trajets'} taille={20} />
+      <span className="itineraire__icone">
+        <Icon nom={type === 'accessible' ? 'accessible' : 'trajets'} taille={28} />
       </span>
-      <div className="alerte-resume__corps">
-        {etiquette && <p className="itineraire__etiquette">{etiquette}</p>}
-        <h3 className="itineraire__nom">{it.nom}</h3>
-        <p className="itineraire__duree-grande">
-          {duree} min
-          <span className="note">arrivée {ajouterMinutes(heureDepartDemo, duree)}</span>
-        </p>
+      <div className="itineraire__corps">
+        <p className="itineraire__etiquette">{etiquette}</p>
+        <div className="itineraire__haut">
+          <p className="itineraire__duree">{duree} min</p>
+          {type === 'accessible' && <TagAcces bilan={acces} />}
+          {trafic && (
+            <EtatTag etat={trafic.etat} texte={texteEtatAlerte(trafic)} texteCourt={texteCourtAlerte(trafic)} />
+          )}
+        </div>
+        {type !== 'autre' && <p className="note">{it.nom} · arrivée {ajouterMinutes(heureDepartDemo, duree)}</p>}
+        {type === 'autre' && <p className="note">Arrivée {ajouterMinutes(heureDepartDemo, duree)}</p>}
 
-        <div className="itineraire__chiffres">
-          <LigneBadges ligneIds={lignesDeLItineraire(it)} />
+        <p className="itineraire__chiffres">
           <span>
-            <Icon nom="train" taille={16} />
+            <Icon nom="train" taille={20} />
+            {lignesDeLItineraire(it).map((id) => (
+              <LigneBadge key={id} ligneId={id} />
+            ))}
             {duree - marche} min
           </span>
+          <span className="itineraire__separateur" aria-hidden="true" />
           <span>
-            <Icon nom="marche" taille={16} />
-            {marche} min à pied
+            <Icon nom="marche" taille={20} />
+            {marche} min<span className="visually-hidden"> à pied</span>
           </span>
-          <span className="note">
-            {changements === 0 ? 'Direct' : `${changements} changement${changements > 1 ? 's' : ''}`}
-          </span>
-        </div>
+        </p>
 
-        <div className="etiquettes">
-          {trafic ? (
-            <EtatTag etat={trafic.etat} texte={texteEtatAlerte(trafic)} />
-          ) : (
-            <EtatTag etat="ok" texte="Trafic normal" />
-          )}
-          <TagAcces bilan={acces} />
-          {it.habituel && <span className="etat etat--neutre">Habituel</span>}
-        </div>
-
+        {type !== 'accessible' && !acces.possible && (
+          <p className="note">
+            <TagAcces bilan={acces} />
+          </p>
+        )}
         {touche && (
           <p className="itineraire__avertissement">
             <Icon nom="danger" taille={16} />
@@ -299,14 +303,12 @@ function CarteItineraire({ itineraire: it, lien, touche, etiquette }: CarteItine
           </p>
         )}
       </div>
-      <span className="rangee__chevron">
-        <Icon nom="chevron" taille={20} />
-      </span>
+      <Icon nom="chevron" taille={20} />
     </Link>
   );
 }
 
-/* ---------- Itinéraires masqués par le filtre « Sans escalier » ---------- */
+/* ---------- Itinéraires masqués par le choix « Accessible » ---------- */
 
 /** « Escaliers à… » → « escaliers à… » (seulement la première lettre). */
 function minusculeInitiale(texte: string): string {

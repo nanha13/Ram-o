@@ -1,4 +1,9 @@
+import { nomCourt } from './lignes';
+import { trouverStation } from './stations';
 import type { Alerte } from './types';
+
+/** Heure « actuelle » de la démonstration (le matin du trajet). */
+export const HEURE_DEMO = '08:20';
 
 /*
   ALERTES : perturbations, retards et ascenseurs.
@@ -106,6 +111,31 @@ export const alertes: Alerte[] = [
 
 export function trouverAlerte(id: string): Alerte | undefined {
   return alertes.find((alerte) => alerte.id === id);
+}
+
+/** Vrai si l'alerte a déjà commencé à l'heure de la démo (« 22:00 » ce soir = pas encore). */
+export function estEnCours(alerte: Alerte): boolean {
+  return alerte.depuis <= HEURE_DEMO; // on peut comparer « 08:05 » et « 08:20 » comme du texte
+}
+
+/**
+  Titre court d'une alerte, au format de la maquette :
+  « Perturbation – Ligne 4 », « Retards – Ligne 6 », « Ascenseur en panne »…
+*/
+export function titreCourt(alerte: Alerte): string {
+  const lignesTexte = alerte.lignes.map(nomCourt).join(', ');
+  if (alerte.type === 'perturbation') return `Perturbation – ${lignesTexte}`;
+  if (alerte.type === 'retard') return `Retards – ${lignesTexte}`;
+  return { perturbe: 'Ascenseur en panne', incertain: 'Ascenseur à vérifier', ok: 'Ascenseur remis en service' }[
+    alerte.etat
+  ];
+}
+
+/** Sous-titre (seulement pour les ascenseurs) : « Station Denfert-Rochereau – Ligne 4 ». */
+export function sousTitreAlerte(alerte: Alerte): string | undefined {
+  if (alerte.type !== 'ascenseur' || !alerte.stationId) return undefined;
+  const station = trouverStation(alerte.stationId);
+  return `Station ${station?.nom} – ${alerte.lignes.map(nomCourt).join(', ')}`;
 }
 
 /** Alertes qui concernent une ligne donnée. */
