@@ -17,7 +17,7 @@ import { EtatIcone, EtatTag, texteCourtAlerte, texteEtatAlerte } from '../compon
 import { Icon } from '../components/Icon';
 import { LigneBadge } from '../components/LigneBadge';
 import { PageTitre } from '../components/PageTitre';
-import { PlanTrajet } from '../components/PlanTrajet';
+import { CarteTrajet } from '../components/CarteTrajet';
 import { TagAcces } from '../components/TagAcces';
 
 /*
@@ -83,7 +83,7 @@ export function Trajets() {
 
   return (
     <>
-      <PageTitre titre="Itinéraire" centre />
+      <PageTitre titre="Trajets" sousTitre="Trouvez un itinéraire, avec ou sans escalier." />
 
       {alerte && <BandeauAlerte alerte={alerte} onFermer={() => changer('alerte', null)} />}
 
@@ -188,8 +188,8 @@ export function Trajets() {
               <p className="carte vide">Aucun itinéraire sans escalier n’est possible pour le moment.</p>
             ) : (
               <>
-                {/* Plan dessiné du trajet recommandé, sur toute la largeur */}
-                <PlanTrajet itineraire={recommande} pleineLargeur />
+                {/* Carte interactive du trajet recommandé, sur toute la largeur */}
+                <CarteTrajet itineraire={recommande} pleineLargeur />
 
                 <ul className="liste-cartes">
                   {affiches.map((it) => (

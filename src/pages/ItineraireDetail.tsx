@@ -18,7 +18,7 @@ import { EtatTag, texteEtatAlerte, texteEtatAscenseur } from '../components/Etat
 import { Icon } from '../components/Icon';
 import { LigneBadge } from '../components/LigneBadge';
 import { PageTitre } from '../components/PageTitre';
-import { PlanTrajet } from '../components/PlanTrajet';
+import { CarteTrajet } from '../components/CarteTrajet';
 import { TagAcces } from '../components/TagAcces';
 
 /*
@@ -113,7 +113,7 @@ export function ItineraireDetail() {
         )}
       </div>
 
-      <PlanTrajet itineraire={it} />
+      <CarteTrajet itineraire={it} />
 
       {/* ----- Étapes ----- */}
       <section className="section" aria-labelledby="titre-etapes">

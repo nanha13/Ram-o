@@ -200,13 +200,6 @@ img {
   font-size: 1.0625rem;
   max-width: 19rem;
 }
-/* Écran Itinéraire : titre centré, plus petit */
-.page-titre--centre {
-  text-align: center;
-}
-.page-titre--centre h1 {
-  font-size: 1.375rem;
-}
 
 .section {
   display: flex;
@@ -605,37 +598,6 @@ a.rangee:hover {
   flex-shrink: 0;
 }
 
-/* Accès rapide : 4 tuiles blanches */
-.acces-rapide {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.625rem;
-}
-.tuile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 5.5rem;
-  padding: 0.75rem 0.25rem;
-  background: var(--carte);
-  border-radius: var(--rayon-petit);
-  box-shadow: var(--ombre);
-  color: var(--texte);
-  text-decoration: none;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  text-align: center;
-  line-height: 1.2;
-}
-.tuile svg {
-  color: var(--orange);
-}
-.tuile:hover {
-  background: var(--survol);
-}
-
 /* ===== ALERTES ===== */
 .liste-alertes,
 .liste-cartes {
@@ -833,23 +795,6 @@ a.rangee:hover {
   color: var(--orange);
 }
 
-/* Plan dessiné */
-.plan {
-  margin: 0;
-}
-.plan svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: var(--rayon);
-}
-.plan--pleine-largeur {
-  margin: 0 -1rem;
-}
-.plan--pleine-largeur svg {
-  border-radius: 0;
-}
-
 /* Cartes d'itinéraire */
 .itineraire {
   display: flex;
@@ -1038,7 +983,6 @@ a.rangee:hover {
 /* ===== Réglage « contraste renforcé » : on remet des contours nets ===== */
 html.contraste-renforce .carte,
 html.contraste-renforce .ligne-etat,
-html.contraste-renforce .tuile,
 html.contraste-renforce .filtre,
 html.contraste-renforce .liste-carte,
 html.contraste-renforce .bouton--secondaire,
@@ -1078,4 +1022,87 @@ html.animations-reduites *::after {
 }
 .alerte-carte__titre {
   flex: 1 1 10rem;
+}
+
+/* ===== Carte interactive (Leaflet) ===== */
+.carte-trajet {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.carte-trajet__carte {
+  height: 17rem;
+  width: 100%;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  background: #f4eee7;
+  font-family: var(--police-texte);
+  z-index: 0; /* la carte reste sous la barre d'onglets */
+}
+/* Écran Trajets : la carte touche les bords, comme sur la maquette */
+.carte-trajet--pleine-largeur {
+  margin: 0 -1rem;
+}
+.carte-trajet--pleine-largeur .carte-trajet__carte {
+  border-radius: 0;
+  box-shadow: none;
+}
+.carte-trajet--pleine-largeur figcaption {
+  padding: 0 1rem;
+}
+
+/* Boutons + et − plus grands : 44 px minimum pour le doigt */
+.carte-trajet .leaflet-control-zoom a {
+  width: var(--tactile);
+  height: var(--tactile);
+  line-height: var(--tactile);
+  font-size: 1.375rem;
+  color: var(--texte);
+}
+.carte-trajet .leaflet-bar {
+  border: 0;
+  box-shadow: var(--ombre-legere);
+}
+.carte-trajet .leaflet-control-attribution {
+  font-size: 0.6875rem;
+}
+
+/* Repères et pastilles dessinés sur la carte */
+.carte-epingle {
+  background: none;
+  border: 0;
+}
+.carte-pastille {
+  background: none;
+  border: 0;
+}
+.carte-pastille span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 0.875rem;
+  box-shadow: 0 1px 4px rgba(31, 31, 31, 0.25);
+}
+/* Bulle blanche avec le nom de la station (départ, arrivée) */
+.leaflet-tooltip.carte-bulle {
+  background: var(--blanc);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--texte);
+  box-shadow: var(--ombre-legere);
+}
+.leaflet-tooltip.carte-bulle::before {
+  display: none;
+}
+/* Fond OpenStreetMap adouci (couleurs pâles et chaudes, comme sur la maquette) */
+.carte-trajet .leaflet-tile-pane {
+  filter: saturate(0.55) sepia(0.12) brightness(1.04);
 }

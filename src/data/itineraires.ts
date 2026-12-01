@@ -1,7 +1,7 @@
 import { alertes } from './alertes';
 import { trouverStation } from './stations';
 import { trajetDuMatin } from './trajets';
-import type { Alerte, Etat, Itineraire } from './types';
+import type { Alerte, Etat, Itineraire, Position } from './types';
 
 /*
   ITINÉRAIRES DE DÉMONSTRATION : Denfert-Rochereau → Strasbourg-Saint-Denis.
@@ -12,6 +12,47 @@ import type { Alerte, Etat, Itineraire } from './types';
   2. de petites fonctions de calcul (durée, retard, accessibilité…) utilisées par les écrans.
 */
 
+
+/*
+  TRACÉS SUR LA CARTE : positions réelles (approximatives) des arrêts traversés.
+  Chaque tracé est une liste de points [latitude, longitude].
+*/
+const P = {
+  denfert: [48.8339, 2.3324],
+  denfertBus: [48.8343, 2.3331],
+  // Métro 4 : Raspail → … → Réaumur-Sébastopol
+  raspail: [48.8391, 2.3304],
+  vavin: [48.8421, 2.3289],
+  montparnasse4: [48.8445, 2.3238],
+  saintPlacide: [48.847, 2.327],
+  saintSulpice: [48.8512, 2.3307],
+  saintGermain: [48.8538, 2.3336],
+  odeon: [48.852, 2.3401],
+  saintMichel: [48.8536, 2.344],
+  cite: [48.855, 2.3471],
+  chatelet: [48.8586, 2.3474],
+  lesHalles: [48.8623, 2.346],
+  etienneMarcel: [48.8637, 2.3489],
+  reaumur: [48.8663, 2.3524],
+  strasbourg: [48.8696, 2.354],
+  // RER B : Port-Royal → Luxembourg → Saint-Michel → Châtelet – Les Halles → Gare du Nord
+  portRoyal: [48.8404, 2.3373],
+  luxembourg: [48.8462, 2.3404],
+  saintMichelNd: [48.8535, 2.3446],
+  chateletHalles: [48.8617, 2.3471],
+  gareDuNord: [48.8809, 2.3553],
+  // Rues et arrêts de bus
+  rueSaintDenis1: [48.864, 2.3497],
+  rueSaintDenis2: [48.867, 2.3519],
+  dunkerque: [48.88, 2.3565],
+  gareDeLEst: [48.876, 2.3585],
+  bdStrasbourg: [48.8725, 2.3556],
+  observatoire: [48.8378, 2.3365],
+  bdSaintMichel: [48.849, 2.3425],
+  bdSebastopol: [48.8625, 2.3498],
+  bdSebastopol2: [48.866, 2.3518],
+} satisfies Record<string, Position>;
+
 export const itineraires: Itineraire[] = [
   {
     id: 'i1',
@@ -20,7 +61,7 @@ export const itineraires: Itineraire[] = [
     arriveeId: 'strasbourg-sd',
     habituel: true,
     etapes: [
-      { type: 'marche', texte: 'Rejoindre le quai de la ligne 4', duree: 2 },
+      { type: 'marche', texte: 'Rejoindre le quai de la ligne 4', duree: 2, trace: [P.denfert, P.denfert] },
       {
         type: 'transport',
         ligneId: 'm4',
@@ -29,6 +70,7 @@ export const itineraires: Itineraire[] = [
         direction: 'Porte de Clignancourt',
         arrets: 14,
         duree: 16,
+        trace: [P.denfert, P.raspail, P.vavin, P.montparnasse4, P.saintPlacide, P.saintSulpice, P.saintGermain, P.odeon, P.saintMichel, P.cite, P.chatelet, P.lesHalles, P.etienneMarcel, P.reaumur, P.strasbourg],
         acces: [
           { type: 'ascenseur', stationId: 'denfert', ascenseurId: 'denfert-1' },
           { type: 'ascenseur', stationId: 'denfert', ascenseurId: 'denfert-2' },
@@ -43,7 +85,7 @@ export const itineraires: Itineraire[] = [
     departId: 'denfert',
     arriveeId: 'strasbourg-sd',
     etapes: [
-      { type: 'marche', texte: 'Rejoindre le quai du RER B', duree: 2 },
+      { type: 'marche', texte: 'Rejoindre le quai du RER B', duree: 2, trace: [P.denfert, P.denfert] },
       {
         type: 'transport',
         ligneId: 'rerb',
@@ -52,6 +94,7 @@ export const itineraires: Itineraire[] = [
         direction: 'Paris (Aéroport Charles-de-Gaulle)',
         arrets: 4,
         duree: 8,
+        trace: [P.denfert, P.portRoyal, P.luxembourg, P.saintMichelNd, P.chateletHalles],
         acces: [
           { type: 'ascenseur', stationId: 'denfert', ascenseurId: 'denfert-1' },
           { type: 'ascenseur', stationId: 'denfert', ascenseurId: 'denfert-3' },
@@ -62,6 +105,7 @@ export const itineraires: Itineraire[] = [
         texte: 'Sortir de la gare et marcher par la rue Saint-Denis',
         duree: 14,
         acces: [{ type: 'escalier', lieu: 'la sortie de Châtelet – Les Halles' }],
+        trace: [P.chateletHalles, P.rueSaintDenis1, P.rueSaintDenis2, P.strasbourg],
       },
     ],
   },
@@ -71,7 +115,7 @@ export const itineraires: Itineraire[] = [
     departId: 'denfert',
     arriveeId: 'strasbourg-sd',
     etapes: [
-      { type: 'marche', texte: 'Rejoindre le quai du RER B', duree: 2 },
+      { type: 'marche', texte: 'Rejoindre le quai du RER B', duree: 2, trace: [P.denfert, P.denfert] },
       {
         type: 'transport',
         ligneId: 'rerb',
@@ -80,13 +124,14 @@ export const itineraires: Itineraire[] = [
         direction: 'Paris (Aéroport Charles-de-Gaulle)',
         arrets: 5,
         duree: 11,
+        trace: [P.denfert, P.portRoyal, P.luxembourg, P.saintMichelNd, P.chateletHalles, P.gareDuNord],
         acces: [
           { type: 'ascenseur', stationId: 'denfert', ascenseurId: 'denfert-1' },
           { type: 'ascenseur', stationId: 'denfert', ascenseurId: 'denfert-3' },
           { type: 'ascenseur', stationId: 'gare-du-nord', ascenseurId: 'gdn-1' },
         ],
       },
-      { type: 'marche', texte: 'Rejoindre l’arrêt du bus 38, rue de Dunkerque', duree: 4 },
+      { type: 'marche', texte: 'Rejoindre l’arrêt du bus 38, rue de Dunkerque', duree: 4, trace: [P.gareDuNord, P.dunkerque] },
       {
         type: 'transport',
         ligneId: 'b38',
@@ -95,6 +140,7 @@ export const itineraires: Itineraire[] = [
         direction: 'Porte d’Orléans',
         arrets: 3,
         duree: 8,
+        trace: [P.dunkerque, P.gareDeLEst, P.bdStrasbourg, P.strasbourg],
         acces: [{ type: 'plain-pied', texte: 'Bus avec rampe d’accès, arrêts de plain-pied' }],
       },
     ],
@@ -105,7 +151,7 @@ export const itineraires: Itineraire[] = [
     departId: 'denfert',
     arriveeId: 'strasbourg-sd',
     etapes: [
-      { type: 'marche', texte: 'Rejoindre l’arrêt du bus 38, place Denfert-Rochereau', duree: 3 },
+      { type: 'marche', texte: 'Rejoindre l’arrêt du bus 38, place Denfert-Rochereau', duree: 3, trace: [P.denfert, P.denfertBus] },
       {
         type: 'transport',
         ligneId: 'b38',
@@ -114,9 +160,10 @@ export const itineraires: Itineraire[] = [
         direction: 'Gare du Nord',
         arrets: 14,
         duree: 30,
+        trace: [P.denfertBus, P.observatoire, P.portRoyal, P.luxembourg, P.bdSaintMichel, P.saintMichelNd, P.chatelet, P.bdSebastopol, P.bdSebastopol2, P.bdStrasbourg],
         acces: [{ type: 'plain-pied', texte: 'Bus avec rampe d’accès, arrêts de plain-pied' }],
       },
-      { type: 'marche', texte: 'Rejoindre la sortie, boulevard de Strasbourg', duree: 2 },
+      { type: 'marche', texte: 'Rejoindre la sortie, boulevard de Strasbourg', duree: 2, trace: [P.bdStrasbourg, P.strasbourg] },
     ],
   },
 ];

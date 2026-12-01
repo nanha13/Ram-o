@@ -24,12 +24,16 @@ export interface Ascenseur {
   detail: string;        // ex. "Hors service depuis 07:40"
 }
 
+/** Une position sur la carte : [latitude, longitude]. */
+export type Position = [number, number];
+
 export interface Station {
   id: string;
   nom: string;
   lignes: string[];      // identifiants des lignes qui passent par la station
   ascenseurs: Ascenseur[];
   miseAJour: string;     // heure de la dernière mise à jour (fictive)
+  position: Position;    // emplacement sur la carte
 }
 
 export type TypeAlerte = 'perturbation' | 'retard' | 'ascenseur';
@@ -78,6 +82,7 @@ export type Etape =
       texte: string;     // ex. « Rejoindre l'arrêt du bus 38 »
       duree: number;     // en minutes
       acces?: Acces[];
+      trace: Position[]; // le chemin sur la carte, point par point
     }
   | {
       type: 'transport';
@@ -88,6 +93,7 @@ export type Etape =
       arrets: number;    // nombre d'arrêts
       duree: number;     // en minutes, sans retard
       acces?: Acces[];   // ascenseurs, escaliers… pour monter et descendre
+      trace: Position[]; // le chemin sur la carte (une position par arrêt)
     };
 
 export interface Itineraire {

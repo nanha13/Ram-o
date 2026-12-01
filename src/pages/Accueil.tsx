@@ -3,7 +3,7 @@ import { alertes, alertesDeLaLigne, estEnCours } from '../data/alertes';
 import { lignesFavorites, nomCourt } from '../data/lignes';
 import type { Alerte, Etat } from '../data/types';
 import { EtatIcone, EtatTag, texteCourtAlerte, texteEtatAlerte } from '../components/EtatTag';
-import { Icon, type NomIcone } from '../components/Icon';
+import { Icon } from '../components/Icon';
 import { LigneBadge } from '../components/LigneBadge';
 import { PageTitre } from '../components/PageTitre';
 
@@ -11,7 +11,6 @@ import { PageTitre } from '../components/PageTitre';
   ÉCRAN ACCUEIL — reproduit la maquette (docs/maquette.webp) :
   1. « Trafic en temps réel » : état global + lignes favorites perturbées
   2. « Mes lignes favorites »
-  3. « Accès rapide » (4 tuiles)
 */
 export function Accueil() {
   return (
@@ -19,7 +18,6 @@ export function Accueil() {
       <PageTitre titre="Bonjour !" sousTitre="Préparez votre trajet et restez informé en temps réel." />
       <Trafic />
       <LignesFavorites />
-      <AccesRapide />
     </>
   );
 }
@@ -114,28 +112,3 @@ function LignesFavorites() {
   );
 }
 
-/* ---------- 3. Accès rapide ---------- */
-const raccourcis: { libelle: string; lien: string; icone: NomIcone }[] = [
-  { libelle: 'Itinéraire', lien: '/trajets', icone: 'position' },
-  { libelle: 'Carte', lien: '/trajets', icone: 'carte' },
-  { libelle: 'Alertes', lien: '/alertes', icone: 'danger' },
-  { libelle: 'Accessible', lien: '/trajets?sans-escalier=1', icone: 'accessible' },
-];
-
-function AccesRapide() {
-  return (
-    <section className="section" aria-labelledby="titre-acces">
-      <h2 id="titre-acces">Accès rapide</h2>
-      <ul className="acces-rapide">
-        {raccourcis.map((r) => (
-          <li key={r.libelle}>
-            <Link to={r.lien} className="tuile">
-              <Icon nom={r.icone} taille={30} />
-              {r.libelle}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
