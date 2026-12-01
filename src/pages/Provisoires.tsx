@@ -1,31 +1,10 @@
-import { Link, useSearchParams } from 'react-router-dom';
-import { trouverAlerte } from '../data/alertes';
+import { Link } from 'react-router-dom';
 import { Bientot } from '../components/Bientot';
 import { PageTitre } from '../components/PageTitre';
 
 /*
   ÉCRANS PROVISOIRES : ils seront remplacés aux prochains sprints.
 */
-
-export function Trajets() {
-  // Si on arrive depuis une alerte (bouton « Trouver un autre trajet »), on le rappelle.
-  const [parametres] = useSearchParams();
-  const alerteId = parametres.get('alerte');
-  const alerte = alerteId ? trouverAlerte(alerteId) : undefined;
-
-  return (
-    <>
-      <PageTitre titre="Trajets" sousTitre="Itinéraires alternatifs, dont trajets sans escalier." />
-      <Bientot sprint={2}>
-        {alerte && (
-          <p>
-            Vous cherchez un trajet qui évite : <strong>{alerte.titre}</strong>.
-          </p>
-        )}
-      </Bientot>
-    </>
-  );
-}
 
 export function Entraide() {
   return (

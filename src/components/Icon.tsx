@@ -79,6 +79,15 @@ const dessins = {
       <path d="M12 6v6l4 2" />
     </>
   ),
+  marche: (
+    <>
+      <circle cx="13" cy="4" r="2" />
+      <path d="m9 21 3-7 3 3v4" />
+      <path d="m12 14 1-6-4 2v3" />
+      <path d="m13 8 2 4h3" />
+    </>
+  ),
+  escalier: <path d="M3 20h5v-5h5v-5h5V5h3" />,
   chevron: <path d="m9 18 6-6-6-6" />,
   retour: (
     <>

@@ -68,7 +68,9 @@ avec une attention particulière aux personnes à mobilité réduite (PMR).
 ## Avancement
 - Sprint 1 (fait) : structure + barre à 5 onglets, Accueil, Alertes (liste filtrable + détail).
   Trajets, Entraide et Profil affichent « Bientôt disponible ».
-- Sprint 2 : Trajets — itinéraires alternatifs, trajets sans escalier.
+- Sprint 2 (fait) : Trajets — recherche départ/arrivée, 4 itinéraires fictifs (Denfert → Strasbourg-Saint-Denis),
+  interrupteur « Sans escalier » (masque les trajets impossibles et dit pourquoi), détail des étapes avec
+  l'état des ascenseurs, lien depuis une alerte (`/trajets?alerte=a1`). Données : `src/data/itineraires.ts`.
 - Sprint 3 : Profil — favoris et notifications, réglages d'affichage
   (les classes CSS `texte-grand`, `contraste-renforce`, `animations-reduites` sur <html> sont déjà prêtes).
 - Sprint 4 : Entraide et messagerie. Sprint 5 : Signalements avec photo et suivi.

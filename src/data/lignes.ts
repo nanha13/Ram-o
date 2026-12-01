@@ -9,6 +9,7 @@ export const lignes: Ligne[] = [
   { id: 'm4', mode: 'metro', numero: '4', nom: 'Métro ligne 4', couleur: '#BE418D', couleurTexte: '#FFFFFF' },
   { id: 'm6', mode: 'metro', numero: '6', nom: 'Métro ligne 6', couleur: '#6ECA97', couleurTexte: '#1F1F1F' },
   { id: 'rerb', mode: 'rer', numero: 'B', nom: 'RER B', couleur: '#5291CE', couleurTexte: '#1F1F1F' },
+  { id: 'b38', mode: 'bus', numero: '38', nom: 'Bus 38', couleur: '#1F1F1F', couleurTexte: '#FFFFFF' },
 ];
 
 /** Lignes favorites de l'utilisateur de démonstration. */

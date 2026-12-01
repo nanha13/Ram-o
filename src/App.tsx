@@ -3,7 +3,9 @@ import { Layout } from './components/Layout';
 import { Accueil } from './pages/Accueil';
 import { AlerteDetail } from './pages/AlerteDetail';
 import { Alertes } from './pages/Alertes';
-import { Entraide, PageIntrouvable, Profil, Trajets } from './pages/Provisoires';
+import { ItineraireDetail } from './pages/ItineraireDetail';
+import { Entraide, PageIntrouvable, Profil } from './pages/Provisoires';
+import { Trajets } from './pages/Trajets';
 
 /*
   APP : la table des adresses (« routes »).
@@ -16,6 +18,7 @@ export function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Accueil />} />
           <Route path="/trajets" element={<Trajets />} />
+          <Route path="/trajets/:id" element={<ItineraireDetail />} />
           <Route path="/alertes" element={<Alertes />} />
           <Route path="/alertes/:id" element={<AlerteDetail />} />
           <Route path="/entraide" element={<Entraide />} />

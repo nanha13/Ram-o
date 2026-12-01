@@ -60,3 +60,41 @@ export interface Trajet {
   arriveeEstimee: string;  // horaire avec la perturbation
   alerteId?: string;       // alerte qui touche ce trajet
 }
+
+/*
+  ITINÉRAIRES ALTERNATIFS (sprint 2)
+*/
+
+/** Comment on accède au quai ou à la sortie pendant une étape. */
+export type Acces =
+  | { type: 'ascenseur'; stationId: string; ascenseurId: string } // l'état est lu dans stations.ts
+  | { type: 'escalier'; lieu: string }                             // ex. « la sortie de Châtelet – Les Halles »
+  | { type: 'plain-pied'; texte: string };                         // ex. « Bus avec rampe d'accès »
+
+/** Une étape : soit un morceau à pied, soit un morceau en métro, RER, tram ou bus. */
+export type Etape =
+  | {
+      type: 'marche';
+      texte: string;     // ex. « Rejoindre l'arrêt du bus 38 »
+      duree: number;     // en minutes
+      acces?: Acces[];
+    }
+  | {
+      type: 'transport';
+      ligneId: string;
+      de: string;        // nom de la station de montée
+      vers: string;      // nom de la station de descente
+      direction: string;
+      arrets: number;    // nombre d'arrêts
+      duree: number;     // en minutes, sans retard
+      acces?: Acces[];   // ascenseurs, escaliers… pour monter et descendre
+    };
+
+export interface Itineraire {
+  id: string;
+  nom: string;           // ex. « RER B puis bus 38 »
+  departId: string;      // identifiant de la station de départ
+  arriveeId: string;     // identifiant de la station d'arrivée
+  habituel?: boolean;    // vrai pour le trajet habituel de l'utilisateur
+  etapes: Etape[];
+}

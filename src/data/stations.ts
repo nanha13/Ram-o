@@ -42,6 +42,20 @@ export const stations: Station[] = [
     miseAJour: '08:10',
     ascenseurs: [{ id: 'cht-1', nom: 'Quai ligne 1, direction La Défense', etat: 'ok', detail: 'Remis en service à 08:10' }],
   },
+  {
+    id: 'gare-du-nord',
+    nom: 'Gare du Nord',
+    lignes: ['rerb', 'm4', 'b38'],
+    miseAJour: '08:06',
+    ascenseurs: [{ id: 'gdn-1', nom: 'Quai RER B → sortie rue de Dunkerque', etat: 'ok', detail: 'Fonctionne' }],
+  },
+  {
+    id: 'strasbourg-sd',
+    nom: 'Strasbourg-Saint-Denis',
+    lignes: ['m4', 'b38'],
+    miseAJour: '08:04',
+    ascenseurs: [{ id: 'ssd-1', nom: 'Quai ligne 4 → sortie boulevard de Strasbourg', etat: 'ok', detail: 'Fonctionne' }],
+  },
 ];
 
 /** Station la plus proche de l'utilisateur de démonstration. */
