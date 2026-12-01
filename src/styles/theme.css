@@ -1,0 +1,59 @@
+/*
+  CHARTE GRAPHIQUE RAMÉO (Baptiste)
+  Toutes les couleurs, polices et tailles sont rangées ici dans des « variables ».
+  Pour changer une couleur partout dans l'application, on la change une seule fois ici.
+*/
+:root {
+  /* --- Couleurs de la marque --- */
+  --orange: #f97336;        /* décors et icônes uniquement (pas pour du texte sur fond clair) */
+  --orange-fonce: #c2410c;  /* boutons et liens : contraste 4,85:1 sur crème, 5,2:1 sur blanc */
+  --texte: #1f1f1f;         /* noir de la charte */
+  --peche: #ffdcc6;
+  --creme: #fff6ed;         /* fond de l'application */
+  --gris: #6b6b6b;          /* texte secondaire : 5:1 sur crème (ne pas l'utiliser sur la pêche) */
+  --blanc: #ffffff;
+
+  /* --- Couleurs d'état (séparées de la marque, toujours avec icône + texte) --- */
+  --rouge-texte: #b42318;   /* perturbation */
+  --rouge-fond: #fdecea;
+  --ambre-texte: #854d0e;   /* information incertaine */
+  --ambre-fond: #fef3c7;
+  --vert-texte: #166534;    /* fonctionne */
+  --vert-fond: #e7f6ec;
+
+  /* --- Surfaces et bordures --- */
+  --fond: var(--creme);
+  --carte: var(--blanc);
+  --bordure: #f1dccb;
+  --ombre: 0 1px 2px rgba(31, 31, 31, 0.06), 0 4px 14px rgba(194, 65, 12, 0.07);
+
+  /* --- Polices --- */
+  --police-titre: 'Montserrat', system-ui, sans-serif;
+  --police-texte: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* --- Dimensions --- */
+  --largeur-max: 480px;     /* largeur maximale de l'appli sur ordinateur */
+  --tactile: 2.75rem;       /* 44 px : taille minimale d'une zone tactile */
+  --rayon: 1rem;
+  --rayon-petit: 0.625rem;
+  --hauteur-barre: 4.25rem; /* hauteur de la barre d'onglets */
+  --focus: 3px solid #1f1f1f;
+}
+
+/* ---------- Réglage « contraste renforcé » ---------- */
+html.contraste-renforce {
+  --orange-fonce: #9a3412;
+  --gris: #1f1f1f;
+  --bordure: #1f1f1f;
+  --fond: #ffffff;
+  --rouge-texte: #8a1c12;
+  --ambre-texte: #6b3a07;
+  --vert-texte: #0f4d27;
+  --ombre: none;
+}
+
+/* ---------- Réglage « texte plus grand » ---------- */
+/* Tout est en rem : agrandir la taille de base agrandit toute l'interface. */
+html.texte-grand {
+  font-size: 118.75%;
+}

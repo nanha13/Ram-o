@@ -1,0 +1,20 @@
+import type { Ligne } from './types';
+
+/*
+  LIGNES (noms réels, états fictifs).
+  Les couleurs de texte ont été choisies pour garder un contraste d'au moins 4,5:1.
+*/
+export const lignes: Ligne[] = [
+  { id: 'm1', mode: 'metro', numero: '1', nom: 'Métro ligne 1', couleur: '#FFCD00', couleurTexte: '#1F1F1F' },
+  { id: 'm4', mode: 'metro', numero: '4', nom: 'Métro ligne 4', couleur: '#BE418D', couleurTexte: '#FFFFFF' },
+  { id: 'm6', mode: 'metro', numero: '6', nom: 'Métro ligne 6', couleur: '#6ECA97', couleurTexte: '#1F1F1F' },
+  { id: 'rerb', mode: 'rer', numero: 'B', nom: 'RER B', couleur: '#5291CE', couleurTexte: '#1F1F1F' },
+];
+
+/** Lignes favorites de l'utilisateur de démonstration. */
+export const lignesFavorites: string[] = ['m4', 'm6', 'rerb'];
+
+/** Retrouve une ligne à partir de son identifiant. */
+export function trouverLigne(id: string): Ligne | undefined {
+  return lignes.find((ligne) => ligne.id === id);
+}

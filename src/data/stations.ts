@@ -1,0 +1,53 @@
+import type { Station } from './types';
+
+/*
+  STATIONS ET ASCENSEURS (noms réels, états entièrement fictifs).
+*/
+export const stations: Station[] = [
+  {
+    id: 'denfert',
+    nom: 'Denfert-Rochereau',
+    lignes: ['m4', 'm6', 'rerb'],
+    miseAJour: '08:02',
+    ascenseurs: [
+      { id: 'denfert-1', nom: 'Rue → salle des billets', etat: 'ok', detail: 'Fonctionne' },
+      {
+        id: 'denfert-2',
+        nom: 'Quai ligne 4, direction Porte de Clignancourt',
+        etat: 'perturbe',
+        detail: 'Hors service depuis 07:40',
+      },
+      {
+        id: 'denfert-3',
+        nom: 'Quai RER B, direction Paris',
+        etat: 'incertain',
+        detail: 'Information non confirmée depuis 07:15',
+      },
+    ],
+  },
+  {
+    id: 'montparnasse',
+    nom: 'Montparnasse-Bienvenüe',
+    lignes: ['m4', 'm6'],
+    miseAJour: '07:55',
+    ascenseurs: [
+      { id: 'mtp-1', nom: 'Rue → couloir de correspondance', etat: 'ok', detail: 'Fonctionne' },
+      { id: 'mtp-2', nom: 'Quai ligne 6, direction Nation', etat: 'perturbe', detail: 'En maintenance jusqu’à 12:00' },
+    ],
+  },
+  {
+    id: 'chatelet',
+    nom: 'Châtelet',
+    lignes: ['m1', 'm4'],
+    miseAJour: '08:10',
+    ascenseurs: [{ id: 'cht-1', nom: 'Quai ligne 1, direction La Défense', etat: 'ok', detail: 'Remis en service à 08:10' }],
+  },
+];
+
+/** Station la plus proche de l'utilisateur de démonstration. */
+export const stationProcheId = 'denfert';
+export const distanceStationProche = '4 min à pied';
+
+export function trouverStation(id: string): Station | undefined {
+  return stations.find((station) => station.id === id);
+}
