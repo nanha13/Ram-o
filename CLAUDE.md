@@ -21,9 +21,10 @@ avec une attention particulière aux personnes à mobilité réduite (PMR).
 2. Lignes favorites et notifications
 3. Itinéraires alternatifs, dont trajets sans escalier
 4. État des ascenseurs par station
-5. Entraide entre voyageurs : demander ou proposer de l'aide, messagerie
-6. Signalements avec photo et suivi
-7. Profil et réglages d'affichage
+5. Signalements avec photo et suivi
+6. Profil et réglages d'affichage
+
+(L'entraide entre voyageurs et la messagerie ont été **retirées** du projet.)
 
 ## Choix techniques
 - Application web **mobile d'abord** (largeur de référence 390 px), qui reste propre sur ordinateur
@@ -48,7 +49,16 @@ avec une attention particulière aux personnes à mobilité réduite (PMR).
   vert = fonctionne. **Toujours icône + texte, jamais la couleur seule.**
 - Polices (Google Fonts) : **Montserrat** pour les titres, **Plus Jakarta Sans** pour le texte.
 - Logo : `public/logo.png` (avec un texte alternatif « RAMÉO »).
-- Navigation : barre du bas à **5 onglets : Accueil, Trajets, Alertes, Entraide, Profil**.
+- Navigation : barre du bas à **4 onglets : Accueil, Trajets, Alertes, Profil**.
+
+## Maquette (référence visuelle)
+- `docs/maquette.webp` : à suivre pour la forme (fond crème à vagues orange, cartes blanches très arrondies,
+  grandes icônes d'état à gauche, pastilles de retard, étoiles des favoris, grille « Accès rapide »).
+- Écarts décidés avec l'équipe :
+  - boutons et textes en **orange foncé `#C2410C`** (l'orange vif de la maquette n'a pas assez de contraste) ;
+  - onglet **Trajets** (pas « Carte ») ; le plan est un **dessin simplifié** (SVG), pas une vraie carte ;
+  - **pas d'Entraide** ; le logo est `public/logo.png` (celui de la maquette n'est plus à jour) ;
+  - la cloche et les exemples de notifications arrivent au sprint 3.
 
 ## Accessibilité (obligatoire)
 - Contraste du texte **≥ 4,5:1**.
@@ -67,10 +77,11 @@ avec une attention particulière aux personnes à mobilité réduite (PMR).
 
 ## Avancement
 - Sprint 1 (fait) : structure + barre à 5 onglets, Accueil, Alertes (liste filtrable + détail).
-  Trajets, Entraide et Profil affichent « Bientôt disponible ».
+  Trajets et Profil affichaient « Bientôt disponible ».
 - Sprint 2 (fait) : Trajets — recherche départ/arrivée, 4 itinéraires fictifs (Denfert → Strasbourg-Saint-Denis),
   interrupteur « Sans escalier » (masque les trajets impossibles et dit pourquoi), détail des étapes avec
   l'état des ascenseurs, lien depuis une alerte (`/trajets?alerte=a1`). Données : `src/data/itineraires.ts`.
+- Sprint 2 bis (fait) : design aligné sur la maquette, retrait de l'Entraide (barre à 4 onglets).
 - Sprint 3 : Profil — favoris et notifications, réglages d'affichage
   (les classes CSS `texte-grand`, `contraste-renforce`, `animations-reduites` sur <html> sont déjà prêtes).
-- Sprint 4 : Entraide et messagerie. Sprint 5 : Signalements avec photo et suivi.
+- Sprint 4 : Signalements avec photo et suivi.

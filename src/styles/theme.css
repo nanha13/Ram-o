@@ -24,8 +24,9 @@
   /* --- Surfaces et bordures --- */
   --fond: var(--creme);
   --carte: var(--blanc);
-  --bordure: #f1dccb;
-  --ombre: 0 1px 2px rgba(31, 31, 31, 0.06), 0 4px 14px rgba(194, 65, 12, 0.07);
+  --bordure: #f5e1d1;
+  --teinte: #fff8f2;        /* blocs teintés à l'intérieur des cartes (maquette) */
+  --ombre: 0 1px 2px rgba(31, 31, 31, 0.04), 0 6px 18px rgba(194, 65, 12, 0.08);
 
   /* --- Polices --- */
   --police-titre: 'Montserrat', system-ui, sans-serif;
@@ -34,8 +35,8 @@
   /* --- Dimensions --- */
   --largeur-max: 480px;     /* largeur maximale de l'appli sur ordinateur */
   --tactile: 2.75rem;       /* 44 px : taille minimale d'une zone tactile */
-  --rayon: 1rem;
-  --rayon-petit: 0.625rem;
+  --rayon: 1.25rem;
+  --rayon-petit: 0.875rem;
   --hauteur-barre: 4.25rem; /* hauteur de la barre d'onglets */
   --focus: 3px solid #1f1f1f;
 }
@@ -46,6 +47,7 @@ html.contraste-renforce {
   --gris: #1f1f1f;
   --bordure: #1f1f1f;
   --fond: #ffffff;
+  --teinte: #ffffff;
   --rouge-texte: #8a1c12;
   --ambre-texte: #6b3a07;
   --vert-texte: #0f4d27;

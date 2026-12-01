@@ -4,7 +4,7 @@ import { Accueil } from './pages/Accueil';
 import { AlerteDetail } from './pages/AlerteDetail';
 import { Alertes } from './pages/Alertes';
 import { ItineraireDetail } from './pages/ItineraireDetail';
-import { Entraide, PageIntrouvable, Profil } from './pages/Provisoires';
+import { PageIntrouvable, Profil } from './pages/Provisoires';
 import { Trajets } from './pages/Trajets';
 
 /*
@@ -21,7 +21,6 @@ export function App() {
           <Route path="/trajets/:id" element={<ItineraireDetail />} />
           <Route path="/alertes" element={<Alertes />} />
           <Route path="/alertes/:id" element={<AlerteDetail />} />
-          <Route path="/entraide" element={<Entraide />} />
           <Route path="/profil" element={<Profil />} />
           <Route path="*" element={<PageIntrouvable />} />
         </Route>

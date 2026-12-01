@@ -25,12 +25,31 @@ const dessins = {
       <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
     </>
   ),
-  entraide: (
+  accessible: (
     <>
-      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      <circle cx="11" cy="4" r="1.6" />
+      <path d="M11 7.5v6h5.5l2.5 5" />
+      <path d="M11 10.5h5" />
+      <path d="M8 10.5a5.5 5.5 0 1 0 7.6 7.4" />
+    </>
+  ),
+  etoile: <path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z" />,
+  inverser: (
+    <>
+      <path d="M7 20V4" />
+      <path d="m3 8 4-4 4 4" />
+      <path d="M17 4v16" />
+      <path d="m21 16-4 4-4-4" />
+    </>
+  ),
+  train: (
+    <>
+      <rect x="5" y="3" width="14" height="14" rx="3" />
+      <path d="M5 11h14" />
+      <path d="M9 14h.01" />
+      <path d="M15 14h.01" />
+      <path d="m8 21 1.5-4" />
+      <path d="m16 21-1.5-4" />
     </>
   ),
   profil: (
@@ -108,15 +127,16 @@ interface IconProps {
   nom: NomIcone;
   taille?: number;
   label?: string;
+  plein?: boolean; // vrai = l'icône est remplie (ex. étoile des favoris, onglet actif)
 }
 
-export function Icon({ nom, taille = 24, label }: IconProps) {
+export function Icon({ nom, taille = 24, label, plein = false }: IconProps) {
   return (
     <svg
       width={taille}
       height={taille}
       viewBox="0 0 24 24"
-      fill="none"
+      fill={plein ? 'currentColor' : 'none'}
       stroke="currentColor"
       strokeWidth={2}
       strokeLinecap="round"

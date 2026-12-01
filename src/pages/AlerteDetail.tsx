@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { trouverAlerte } from '../data/alertes';
 import { trouverStation } from '../data/stations';
-import { EtatTag, texteEtatAlerte } from '../components/EtatTag';
+import { EtatIcone, EtatTag, texteEtatAlerte } from '../components/EtatTag';
 import { Icon } from '../components/Icon';
 import { LigneBadges } from '../components/LigneBadge';
 import { ListeAscenseurs } from '../components/ListeAscenseurs';
@@ -40,7 +40,10 @@ export function AlerteDetail() {
 
       <div className="carte detail">
         <div className="alerte-resume__haut">
-          <LigneBadges ligneIds={alerte.lignes} />
+          <span className="alerte-carte__meta">
+            <EtatIcone etat={alerte.etat} />
+            <LigneBadges ligneIds={alerte.lignes} />
+          </span>
           <EtatTag etat={alerte.etat} texte={texteEtatAlerte(alerte)} />
         </div>
         <p>{alerte.description}</p>

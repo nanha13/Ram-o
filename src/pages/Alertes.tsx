@@ -2,7 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { alertes } from '../data/alertes';
 import { lignesFavorites } from '../data/lignes';
 import type { Alerte } from '../data/types';
-import { EtatTag, texteEtatAlerte } from '../components/EtatTag';
+import { EtatIcone, EtatTag, texteCourtAlerte, texteEtatAlerte } from '../components/EtatTag';
 import { Icon } from '../components/Icon';
 import { LigneBadges } from '../components/LigneBadge';
 import { PageTitre } from '../components/PageTitre';
@@ -18,7 +18,7 @@ type Filtre = 'toutes' | 'mes-lignes' | 'ascenseurs';
 const filtres: { valeur: Filtre; libelle: string }[] = [
   { valeur: 'toutes', libelle: 'Toutes' },
   { valeur: 'mes-lignes', libelle: 'Mes lignes' },
-  { valeur: 'ascenseurs', libelle: 'Ascenseurs' },
+  { valeur: 'ascenseurs', libelle: 'Accessibilité' },
 ];
 
 function filtrer(liste: Alerte[], filtre: Filtre): Alerte[] {
@@ -82,17 +82,21 @@ export function Alertes() {
   );
 }
 
+/* Carte d'une alerte : grande icône d'état à gauche, comme sur la maquette. */
 function CarteAlerte({ alerte }: { alerte: Alerte }) {
   return (
-    <Link to={`/alertes/${alerte.id}`} className="carte alerte-resume">
+    <Link to={`/alertes/${alerte.id}`} className="carte alerte-carte">
+      <EtatIcone etat={alerte.etat} />
       <div className="alerte-resume__corps">
-        <div className="alerte-resume__haut">
-          <LigneBadges ligneIds={alerte.lignes} />
-          <EtatTag etat={alerte.etat} texte={texteEtatAlerte(alerte)} />
+        <div className="bloc__haut">
+          <h2 className="alerte-resume__titre">{alerte.titre}</h2>
+          <EtatTag etat={alerte.etat} texte={texteEtatAlerte(alerte)} texteCourt={texteCourtAlerte(alerte)} />
         </div>
-        <h2 className="alerte-resume__titre">{alerte.titre}</h2>
+        <p className="alerte-carte__meta note">
+          <LigneBadges ligneIds={alerte.lignes} />
+          <span>Depuis {alerte.depuis}</span>
+        </p>
         <p className="alerte-resume__texte">{alerte.resume}</p>
-        <p className="note">Depuis {alerte.depuis}</p>
       </div>
       <span className="rangee__chevron">
         <Icon nom="chevron" taille={20} />

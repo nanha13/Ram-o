@@ -6,15 +6,6 @@ import { PageTitre } from '../components/PageTitre';
   ÉCRANS PROVISOIRES : ils seront remplacés aux prochains sprints.
 */
 
-export function Entraide() {
-  return (
-    <>
-      <PageTitre titre="Entraide" sousTitre="Demander ou proposer de l’aide, messagerie et signalements." />
-      <Bientot sprint={4} />
-    </>
-  );
-}
-
 export function Profil() {
   return (
     <>

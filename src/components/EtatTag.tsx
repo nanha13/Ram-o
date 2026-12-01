@@ -20,16 +20,45 @@ const textesParDefaut: Record<Etat, string> = {
 
 interface EtatTagProps {
   etat: Etat;
-  texte?: string; // pour remplacer le texte par défaut, ex. « Hors service »
+  texte?: string;      // pour remplacer le texte par défaut, ex. « Hors service »
+  texteCourt?: string; // version courte affichée (ex. « +10 min ») ; le texte complet reste lu à voix haute
 }
 
-export function EtatTag({ etat, texte }: EtatTagProps) {
+export function EtatTag({ etat, texte, texteCourt }: EtatTagProps) {
+  const complet = texte ?? textesParDefaut[etat];
   return (
     <span className={`etat etat--${etat}`}>
       <Icon nom={icones[etat]} taille={16} />
-      {texte ?? textesParDefaut[etat]}
+      {texteCourt ? (
+        <>
+          <span aria-hidden="true">{texteCourt}</span>
+          <span className="visually-hidden">{complet}</span>
+        </>
+      ) : (
+        complet
+      )}
     </span>
   );
+}
+
+/*
+  GRANDE ICÔNE D'ÉTAT (rond coloré à gauche des cartes, comme sur la maquette).
+  Elle est décorative : le texte de l'état est toujours écrit à côté (EtatTag ou titre).
+*/
+export function EtatIcone({ etat }: { etat: Etat }) {
+  return (
+    <span className={`etat-icone etat-icone--${etat}`} aria-hidden="true">
+      <Icon nom={icones[etat]} taille={22} />
+    </span>
+  );
+}
+
+/** Texte court pour une pastille : « +10 min », « À confirmer », « Hors service », « À l'heure ». */
+export function texteCourtAlerte(alerte: Alerte | undefined): string {
+  if (!alerte) return 'À l’heure';
+  if (alerte.type === 'ascenseur') return texteEtatAlerte(alerte);
+  if (alerte.retardMinutes) return `+${alerte.retardMinutes} min`;
+  return textesParDefaut[alerte.etat];
 }
 
 /** Texte de l'étiquette pour une alerte (ex. « Perturbé · +10 min », « Hors service »). */

@@ -194,7 +194,7 @@ img {
 }
 .barre-onglets ul {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 .onglet {
   position: relative;
@@ -858,4 +858,362 @@ html.contraste-renforce .champ select {
   align-items: flex-start;
   gap: 0.25rem;
   font-size: 0.9375rem;
+}
+
+/* =====================================================================
+   SPRINT 2 BIS : DESIGN DE LA MAQUETTE (docs/maquette.webp)
+   ===================================================================== */
+
+/* --- Cadre : vagues en décor, en haut à droite --- */
+.app {
+  position: relative;
+  overflow-x: clip;
+}
+.decor {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 62%;
+  height: 7.5rem;
+  pointer-events: none;
+  z-index: 0;
+}
+.entete,
+.contenu {
+  position: relative;
+  z-index: 1;
+}
+.badge-demo {
+  box-shadow: 0 1px 4px rgba(31, 31, 31, 0.08);
+}
+html.contraste-renforce .decor {
+  display: none;
+}
+
+/* --- Titres d'écran plus grands, comme sur la maquette --- */
+.page-titre h1 {
+  font-size: 2rem;
+}
+
+/* --- Barre d'onglets : icône pleine pour l'onglet actif --- */
+.onglet {
+  font-size: 0.8125rem;
+}
+
+/* --- Boutons en pilule avec ombre douce --- */
+.bouton--principal {
+  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.25);
+}
+
+/* --- Grande icône d'état (rond coloré) --- */
+.etat-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.etat-icone--perturbe {
+  color: var(--rouge-texte);
+  background: var(--rouge-fond);
+}
+.etat-icone--incertain {
+  color: var(--ambre-texte);
+  background: var(--ambre-fond);
+}
+.etat-icone--ok {
+  color: var(--vert-texte);
+  background: var(--vert-fond);
+}
+
+/* Rond pêche pour une icône de marque (Accès rapide, cartes d'itinéraire) */
+.icone-ronde {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--peche);
+  color: var(--orange-fonce);
+  flex-shrink: 0;
+}
+
+/* --- Bloc teinté à l'intérieur d'une carte (maquette : « Trafic global fluide ») --- */
+.bloc {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: var(--rayon-petit);
+  background: var(--teinte);
+  border: 1px solid var(--bordure);
+  color: var(--texte);
+  text-decoration: none;
+}
+a.bloc:hover {
+  background: var(--creme);
+}
+.bloc__texte {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+.bloc__titre {
+  font-weight: 700;
+}
+.bloc__haut {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.carte--pile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.75rem;
+}
+
+/* --- Accueil : trajet du matin dans le bloc trafic --- */
+.trajet-matin {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.trajet-matin .trajet__horaires {
+  background: var(--blanc);
+  margin-top: 0.25rem;
+}
+.trajet-matin .actions {
+  margin-top: 0.375rem;
+}
+
+/* --- Accueil : lignes favorites --- */
+.favori {
+  min-height: 3.5rem;
+}
+.favori__nom {
+  flex: 1;
+  font-weight: 700;
+}
+.favori__etoile {
+  color: var(--orange);
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+/* --- Accueil : Accès rapide (grille de tuiles) --- */
+.acces-rapide {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+.tuile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 5.25rem;
+  padding: 0.625rem 0.25rem;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-petit);
+  box-shadow: var(--ombre);
+  color: var(--texte);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+}
+.tuile svg {
+  color: var(--orange-fonce);
+}
+.tuile:hover {
+  background: var(--teinte);
+}
+
+/* --- Alertes : carte avec grande icône à gauche --- */
+.alerte-carte {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--texte);
+  text-decoration: none;
+}
+.alerte-carte:hover {
+  background: var(--teinte);
+}
+.alerte-carte .rangee__chevron {
+  align-self: center;
+}
+.alerte-carte__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.alerte-carte__meta .pastille-ligne {
+  min-width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.75rem;
+  border-radius: 0.375rem;
+}
+.alerte-carte__meta .pastille-ligne--rer {
+  border-radius: 50%;
+}
+
+/* --- Trajets : recherche façon maquette --- */
+.recherche__champs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.recherche__liste {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.champ--repere {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+.champ--repere label {
+  grid-column: 2;
+  font-size: 0.8125rem;
+  color: var(--gris);
+}
+.champ--repere .repere {
+  grid-row: 2;
+  grid-column: 1;
+  display: inline-flex;
+  justify-content: center;
+}
+.champ--repere select {
+  grid-row: 2;
+  grid-column: 2;
+  width: 100%;
+}
+.repere--depart {
+  color: var(--vert-texte);
+}
+.repere--arrivee {
+  color: var(--orange-fonce);
+}
+.bouton-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tactile);
+  height: var(--tactile);
+  flex-shrink: 0;
+  border: 2px solid var(--bordure);
+  border-radius: 50%;
+  background: var(--blanc);
+  color: var(--orange-fonce);
+  cursor: pointer;
+}
+.bouton-icone:hover {
+  background: var(--creme);
+}
+.filtre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* --- Trajets : plan dessiné --- */
+.plan {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.plan svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--rayon);
+  border: 1px solid var(--bordure);
+}
+
+/* --- Trajets : cartes d'itinéraire --- */
+.itineraire {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--texte);
+  text-decoration: none;
+}
+.itineraire:hover {
+  background: var(--teinte);
+}
+.itineraire .rangee__chevron {
+  align-self: center;
+}
+.carte--accent {
+  border: 2px solid var(--peche);
+  background: var(--teinte);
+}
+.itineraire__etiquette {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--orange-fonce);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.itineraire__nom {
+  font-size: 1rem;
+}
+.itineraire__chiffres {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.875rem;
+  font-size: 0.875rem;
+}
+.itineraire__chiffres > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.itineraire__chiffres svg {
+  color: var(--gris);
+}
+.itineraire__duree-grande {
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 1.375rem;
+  line-height: 1.1;
+}
+.itineraire__duree-grande .note {
+  font-family: var(--police-texte);
+  font-weight: 600;
+  margin-left: 0.375rem;
+}
+.trajet__ligne {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.bloc__haut > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.filtres {
+  scrollbar-width: none;
+}
+.filtre {
+  padding: 0.5rem 0.875rem;
 }
