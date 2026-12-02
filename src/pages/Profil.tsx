@@ -4,6 +4,7 @@ import { Avatar } from '../components/Avatar';
 import { Icon, type NomIcone } from '../components/Icon';
 import { PageTitre } from '../components/PageTitre';
 import { JOURS, usePreferences, type Preferences } from '../preferences/Preferences';
+import { useSignalements } from '../preferences/Signalements';
 
 /*
   ÉCRAN PROFIL — reproduit la photo envoyée par l'équipe.
@@ -15,6 +16,7 @@ import { JOURS, usePreferences, type Preferences } from '../preferences/Preferen
 */
 export function Profil() {
   const { preferences: p } = usePreferences();
+  const { signalements } = useSignalements();
 
   return (
     <>
@@ -74,7 +76,10 @@ export function Profil() {
             lien: '/profil/signalements',
             icone: 'appareil',
             titre: 'Mes signalements',
-            sousTitre: 'Aucun signalement',
+            sousTitre:
+              signalements.length === 0
+                ? 'Aucun signalement'
+                : `${signalements.length} signalement${signalements.length > 1 ? 's' : ''}`,
           },
         ]}
       />

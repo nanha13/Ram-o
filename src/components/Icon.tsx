@@ -46,6 +46,18 @@ const dessins = {
       <circle cx="12" cy="13" r="3.5" />
     </>
   ),
+  envoyer: (
+    <>
+      <path d="M22 2 11 13" />
+      <path d="M22 2 15 22l-4-9-9-4z" />
+    </>
+  ),
+  croix: (
+    <>
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </>
+  ),
   carte: (
     <>
       <path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z" />

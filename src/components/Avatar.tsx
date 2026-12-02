@@ -19,10 +19,12 @@ export function Avatar({ nom, photo, taille = 'normale' }: AvatarProps) {
 }
 
 /**
-  Réduit une photo choisie sur le téléphone à un carré de 256 × 256 pixels
-  (sinon elle serait trop lourde à garder dans le téléphone), puis la renvoie sous forme de texte.
+  Réduit une photo choisie sur le téléphone (sinon elle serait trop lourde à garder dedans),
+  puis la renvoie sous forme de texte.
+  - carre = true : recadrée en carré de « taille » pixels (photo de profil) ;
+  - carre = false : garde sa forme, le plus grand côté fait « taille » pixels (photo de signalement).
 */
-export function preparerPhoto(fichier: File): Promise<string> {
+export function preparerPhoto(fichier: File, { carre = true, taille = 256 } = {}): Promise<string> {
   return new Promise((resoudre, rejeter) => {
     const lecteur = new FileReader();
     lecteur.onerror = () => rejeter(new Error('Lecture impossible'));
@@ -30,18 +32,25 @@ export function preparerPhoto(fichier: File): Promise<string> {
       const image = new Image();
       image.onerror = () => rejeter(new Error('Image illisible'));
       image.onload = () => {
-        const cote = 256;
         const toile = document.createElement('canvas');
-        toile.width = cote;
-        toile.height = cote;
         const dessin = toile.getContext('2d');
         if (!dessin) return rejeter(new Error('Dessin impossible'));
-        // On garde le centre de la photo (recadrage carré).
-        const min = Math.min(image.width, image.height);
-        const x = (image.width - min) / 2;
-        const y = (image.height - min) / 2;
-        dessin.drawImage(image, x, y, min, min, 0, 0, cote, cote);
-        resoudre(toile.toDataURL('image/jpeg', 0.85));
+        if (carre) {
+          // On garde le centre de la photo (recadrage carré).
+          toile.width = taille;
+          toile.height = taille;
+          const min = Math.min(image.width, image.height);
+          const x = (image.width - min) / 2;
+          const y = (image.height - min) / 2;
+          dessin.drawImage(image, x, y, min, min, 0, 0, taille, taille);
+        } else {
+          // On garde toute la photo, simplement réduite.
+          const echelle = Math.min(1, taille / Math.max(image.width, image.height));
+          toile.width = Math.round(image.width * echelle);
+          toile.height = Math.round(image.height * echelle);
+          dessin.drawImage(image, 0, 0, toile.width, toile.height);
+        }
+        resoudre(toile.toDataURL('image/jpeg', 0.8));
       };
       image.src = String(lecteur.result);
     };

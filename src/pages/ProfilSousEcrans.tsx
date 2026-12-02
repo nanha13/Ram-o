@@ -3,13 +3,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import { alerteTraficDeLaLigne } from '../data/alertes';
 import { lignes, nomCourt } from '../data/lignes';
 import { Avatar, preparerPhoto } from '../components/Avatar';
-import { Bientot } from '../components/Bientot';
 import { EtatIcone, texteEtatAlerte } from '../components/EtatTag';
 import { Icon } from '../components/Icon';
 import { Interrupteur } from '../components/Interrupteur';
 import { LigneBadge } from '../components/LigneBadge';
 import { PageTitre } from '../components/PageTitre';
 import { JOURS, JOURS_COMPLETS, usePreferences } from '../preferences/Preferences';
+import { useSignalements } from '../preferences/Signalements';
 
 /*
   SOUS-ÉCRANS DU PROFIL (on y arrive en touchant une ligne de l'écran Profil) :
@@ -342,6 +342,7 @@ export function ProfilAffichage() {
 /* ---------- Confidentialité : données et sécurité ---------- */
 export function ProfilConfidentialite() {
   const { toutEffacer } = usePreferences();
+  const effacerSignalements = useSignalements().toutEffacer;
   const navigate = useNavigate();
   const [confirmation, setConfirmation] = useState(false);
 
@@ -370,7 +371,7 @@ export function ProfilConfidentialite() {
         <div className="carte confirmation" role="alertdialog" aria-labelledby="titre-confirmation">
           <h2 id="titre-confirmation">Tout effacer ?</h2>
           <p>
-            Votre profil, votre photo, vos favoris et vos réglages reviendront à leur état de départ. On ne peut pas
+            Votre profil, votre photo, vos favoris, vos signalements et vos réglages reviendront à leur état de départ. On ne peut pas
             annuler.
           </p>
           <div className="actions">
@@ -379,6 +380,7 @@ export function ProfilConfidentialite() {
               className="bouton bouton--principal"
               onClick={() => {
                 toutEffacer();
+                effacerSignalements();
                 navigate('/profil');
               }}
             >
@@ -394,11 +396,3 @@ export function ProfilConfidentialite() {
   );
 }
 
-/* ---------- Mes signalements (construit au sprint 4) ---------- */
-export function ProfilSignalements() {
-  return (
-    <SousEcran titre="Mes signalements" sousTitre="Les problèmes que vous avez signalés et leur suivi.">
-      <Bientot sprint={4} />
-    </SousEcran>
-  );
-}

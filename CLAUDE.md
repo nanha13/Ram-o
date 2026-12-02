@@ -108,7 +108,12 @@ avec une attention particulière aux personnes à mobilité réduite (PMR).
   navigateur (localStorage, clé `rameo-preferences`). Notifications : `src/data/notifications.ts`.
 - Profil refait d'après la photo : carte profil (photo ou initiale, nom, e-mail, « Modifier »),
   Mes trajets (profil de voyage « J'évite les escaliers » → filtre Accessible des Trajets, favoris,
-  notifications avec jours L…D), Mon activité (signalements → sprint 4), Application (affichage, confidentialité
+  notifications avec jours L…D), Mon activité (mes signalements), Application (affichage, confidentialité
   avec « Effacer mes données »). Sous-écrans : `src/pages/ProfilSousEcrans.tsx`.
-- Sprint 4 : Signalements avec photo et suivi.
+- Sprint 4 (fait) : Signalements. Bouton « Signaler un problème » sur l'Accueil → formulaire `/signaler`
+  (reproduit la maquette : jusqu'à 3 photos, station + description obligatoires, compteur 250, « Publier »).
+  Suivi dans Profil → Mes signalements (liste + détail avec frise Envoyé → Pris en charge → Résolu).
+  Pas de serveur : le suivi avance tout seul (pris en charge après 1 min, résolu après 5 min).
+  Un signalement d'exemple est présent au départ. Données : `src/data/signalements.ts`,
+  mémoire : `src/preferences/Signalements.tsx` (localStorage, clé `rameo-signalements`).
 - Ensuite : appli installable sur iPhone (manifeste, icône, plein écran, hors ligne) et mise en ligne.

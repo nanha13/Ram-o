@@ -19,6 +19,12 @@ export function Accueil() {
       <PageTitre titre="Bonjour !" sousTitre="Préparez votre trajet et restez informé en temps réel." />
       <Trafic />
       <LignesFavorites />
+
+      {/* Signaler un problème (sprint 4) : ouvre le formulaire de signalement */}
+      <Link to="/signaler" className="bouton bouton--doux bouton--large">
+        <Icon nom="appareil" taille={22} />
+        Signaler un problème
+      </Link>
     </>
   );
 }

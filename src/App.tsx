@@ -11,10 +11,11 @@ import {
   ProfilFavoris,
   ProfilModifier,
   ProfilNotifications,
-  ProfilSignalements,
   ProfilVoyage,
 } from './pages/ProfilSousEcrans';
+import { MesSignalements, SignalementDetail } from './pages/MesSignalements';
 import { PageIntrouvable } from './pages/Provisoires';
+import { Signaler } from './pages/Signaler';
 import { Trajets } from './pages/Trajets';
 
 /*
@@ -38,7 +39,9 @@ export function App() {
           <Route path="/profil/notifications" element={<ProfilNotifications />} />
           <Route path="/profil/affichage" element={<ProfilAffichage />} />
           <Route path="/profil/confidentialite" element={<ProfilConfidentialite />} />
-          <Route path="/profil/signalements" element={<ProfilSignalements />} />
+          <Route path="/profil/signalements" element={<MesSignalements />} />
+          <Route path="/profil/signalements/:id" element={<SignalementDetail />} />
+          <Route path="/signaler" element={<Signaler />} />
           <Route path="*" element={<PageIntrouvable />} />
         </Route>
       </Routes>
