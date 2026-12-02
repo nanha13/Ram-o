@@ -1,6 +1,8 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { alertes, estEnCours, sousTitreAlerte, titreCourt } from '../data/alertes';
-import { lignesFavorites } from '../data/lignes';
+import { notificationsPour, raisonSansNotification, type Notification } from '../data/notifications';
+import { usePreferences } from '../preferences/Preferences';
 import type { Alerte } from '../data/types';
 import { EtatIcone, EtatTag, texteCourtAlerte, texteEtatAlerte } from '../components/EtatTag';
 import { Icon } from '../components/Icon';
@@ -20,9 +22,9 @@ const filtres: { valeur: Filtre; libelle: string }[] = [
   { valeur: 'ascenseurs', libelle: 'Accessibilité' },
 ];
 
-function filtrer(liste: Alerte[], filtre: Filtre): Alerte[] {
+function filtrer(liste: Alerte[], filtre: Filtre, favoris: string[]): Alerte[] {
   if (filtre === 'mes-lignes') {
-    return liste.filter((alerte) => alerte.lignes.some((id) => lignesFavorites.includes(id)));
+    return liste.filter((alerte) => alerte.lignes.some((id) => favoris.includes(id)));
   }
   if (filtre === 'ascenseurs') {
     return liste.filter((alerte) => alerte.type === 'ascenseur');
@@ -35,7 +37,8 @@ export function Alertes() {
   const valeurAdresse = parametres.get('filtre');
   const filtreActif: Filtre = filtres.some((f) => f.valeur === valeurAdresse) ? (valeurAdresse as Filtre) : 'toutes';
 
-  const resultat = filtrer(alertes, filtreActif);
+  const { preferences, marquerNotificationsVues } = usePreferences();
+  const resultat = filtrer(alertes, filtreActif, preferences.favoris);
 
   function choisirFiltre(filtre: Filtre) {
     setParametres(filtre === 'toutes' ? {} : { filtre }, { replace: true });
@@ -77,7 +80,78 @@ export function Alertes() {
           </ul>
         )}
       </div>
+
+      <ExemplesNotifications
+        notifications={notificationsPour(preferences)}
+        raisonVide={raisonSansNotification(preferences)}
+        onVues={marquerNotificationsVues}
+      />
     </>
+  );
+}
+
+/*
+  « Exemples de notifications » (maquette) : ce que l'appli enverrait pour les lignes
+  où « Me notifier » est activé dans le Profil. On y arrive aussi par la cloche de l'Accueil.
+*/
+interface ExemplesNotificationsProps {
+  notifications: Notification[];
+  raisonVide?: string; // pourquoi il n'y a rien (notifications coupées, jour non choisi…)
+  onVues: (ids: string[]) => void;
+}
+
+function ExemplesNotifications({ notifications, raisonVide, onVues }: ExemplesNotificationsProps) {
+  const { hash } = useLocation();
+  const refTitre = useRef<HTMLHeadingElement>(null);
+  const ids = notifications.map((n) => n.id).join(',');
+
+  // Arrivée par la cloche (#notifications) : on descend jusqu'ici et on y place le focus.
+  useEffect(() => {
+    if (hash === '#notifications') {
+      refTitre.current?.scrollIntoView({ block: 'start' });
+      refTitre.current?.focus({ preventScroll: true });
+    }
+  }, [hash]);
+
+  // Une fois affichées, les notifications sont « vues » : le point orange de la cloche disparaît.
+  useEffect(() => {
+    if (ids) onVues(ids.split(','));
+  }, [ids, onVues]);
+
+  return (
+    <section id="notifications" className="section" aria-labelledby="titre-notifications">
+      <h2 id="titre-notifications" ref={refTitre} tabIndex={-1} className="titre-icone">
+        <Icon nom="alertes" taille={24} />
+        Exemples de notifications
+      </h2>
+
+      {notifications.length === 0 ? (
+        <p className="carte vide">
+          {raisonVide ?? 'Aucune notification pour le moment.'}{' '}
+          <Link to="/profil/notifications" className="lien">
+            Régler les notifications
+          </Link>
+        </p>
+      ) : (
+        <ul className="liste-alertes">
+          {notifications.map((n, index) => (
+            <li key={n.id}>
+              <Link to={`/alertes/${n.alerteId}`} className="carte notification">
+                <img src="/logo.png" alt="" className="notification__logo" width={40} height={40} />
+                <span className="notification__corps">
+                  <span className="notification__haut">
+                    <span className="notification__app">RAMÉO</span>
+                    <span className="note">{index === 0 ? 'maintenant' : n.heure}</span>
+                  </span>
+                  <span className="notification__titre">{n.titre}</span>
+                  <span className="notification__texte">{n.texte}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
 

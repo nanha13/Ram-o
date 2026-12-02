@@ -19,6 +19,7 @@ import { LigneBadge } from '../components/LigneBadge';
 import { PageTitre } from '../components/PageTitre';
 import { CarteTrajet } from '../components/CarteTrajet';
 import { TagAcces } from '../components/TagAcces';
+import { usePreferences } from '../preferences/Preferences';
 
 /*
   ÉCRAN TRAJETS (« Itinéraire » sur la maquette) : itinéraires alternatifs, dont trajets sans escalier.
@@ -40,7 +41,10 @@ export function Trajets() {
 
   const departId = parametres.get('de') ?? DEPART_PAR_DEFAUT;
   const arriveeId = parametres.get('vers') ?? ARRIVEE_PAR_DEFAUT;
-  const sansEscalier = parametres.get('sans-escalier') === '1';
+  // « Accessible » : choisi dans l'adresse (1 = oui, 0 = non), sinon on suit « J'évite les escaliers » du Profil.
+  const { eviteEscaliers } = usePreferences().preferences;
+  const choixAdresse = parametres.get('sans-escalier');
+  const sansEscalier = choixAdresse === null ? eviteEscaliers : choixAdresse === '1';
   const alerteId = parametres.get('alerte');
   const alerte = alerteId ? trouverAlerte(alerteId) : undefined;
 
@@ -133,7 +137,7 @@ export function Trajets() {
             type="button"
             className="filtre"
             aria-pressed={!sansEscalier}
-            onClick={() => changer('sans-escalier', null)}
+            onClick={() => changer('sans-escalier', '0')}
           >
             <Icon nom="train" taille={18} />
             Tous les trajets

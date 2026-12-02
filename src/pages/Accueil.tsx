@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { alertes, alertesDeLaLigne, estEnCours } from '../data/alertes';
-import { lignesFavorites, nomCourt } from '../data/lignes';
+import { alerteTraficDeLaLigne, alertesTraficEnCours } from '../data/alertes';
+import { nomCourt } from '../data/lignes';
+import { usePreferences } from '../preferences/Preferences';
 import type { Alerte, Etat } from '../data/types';
 import { EtatIcone, EtatTag, texteCourtAlerte, texteEtatAlerte } from '../components/EtatTag';
 import { Icon } from '../components/Icon';
@@ -22,22 +23,15 @@ export function Accueil() {
   );
 }
 
-/** Alertes de TRAFIC en cours (on laisse les ascenseurs et les alertes de ce soir de côté). */
-const alertesTrafic = alertes.filter((a) => a.type !== 'ascenseur' && a.etat !== 'ok' && estEnCours(a));
-
-/** Alerte de trafic la plus importante d'une ligne. */
-function alertePrincipale(ligneId: string): Alerte | undefined {
-  const priorite = { perturbe: 0, incertain: 1, ok: 2 };
-  return alertesDeLaLigne(ligneId)
-    .filter((a) => alertesTrafic.includes(a))
-    .sort((a, b) => priorite[a.etat] - priorite[b.etat])[0];
-}
-
 /* ---------- 1. Trafic en temps réel ---------- */
 function Trafic() {
+  const { favoris } = usePreferences().preferences;
+
   // Les lignes favorites touchées ont chacune leur ligne ; le reste du réseau est résumé en haut.
-  const alertesFavoris = lignesFavorites.map(alertePrincipale).filter((a): a is Alerte => a !== undefined);
-  const autres = alertesTrafic.filter((a) => !a.lignes.some((id) => lignesFavorites.includes(id)));
+  const alertesFavoris = [
+    ...new Set(favoris.map(alerteTraficDeLaLigne).filter((a): a is Alerte => a !== undefined)),
+  ];
+  const autres = alertesTraficEnCours().filter((a) => !a.lignes.some((id) => favoris.includes(id)));
   const etatGlobal: Etat = autres.some((a) => a.etat === 'perturbe') ? 'perturbe' : autres.length > 0 ? 'incertain' : 'ok';
   const texteGlobal = { ok: 'Trafic global fluide', incertain: 'Trafic global à surveiller', perturbe: 'Trafic global perturbé' }[
     etatGlobal
@@ -78,18 +72,28 @@ function Trafic() {
 
 /* ---------- 2. Lignes favorites ---------- */
 function LignesFavorites() {
+  const { favoris } = usePreferences().preferences;
+
   return (
     <section className="section" aria-labelledby="titre-favoris">
       <div className="section__entete">
         <h2 id="titre-favoris">Mes lignes favorites</h2>
-        <Link to="/alertes?filtre=mes-lignes" className="lien">
+        <Link to="/profil" className="lien">
           Voir tout
         </Link>
       </div>
 
+      {favoris.length === 0 ? (
+        <p className="carte vide">
+          Aucune ligne favorite pour l’instant.{' '}
+          <Link to="/profil" className="lien">
+            Ajouter une ligne
+          </Link>
+        </p>
+      ) : (
       <ul className="carte liste-favoris">
-        {lignesFavorites.map((ligneId) => {
-          const alerte = alertePrincipale(ligneId);
+        {favoris.map((ligneId) => {
+          const alerte = alerteTraficDeLaLigne(ligneId);
           return (
             <li key={ligneId} className="favori">
               <LigneBadge ligneId={ligneId} />
@@ -108,6 +112,7 @@ function LignesFavorites() {
           );
         })}
       </ul>
+      )}
     </section>
   );
 }

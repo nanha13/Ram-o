@@ -1,20 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Bientot } from '../components/Bientot';
 import { PageTitre } from '../components/PageTitre';
 
 /*
-  ÉCRANS PROVISOIRES : ils seront remplacés aux prochains sprints.
+  PAGE INTROUVABLE : affichée quand l'adresse ne correspond à aucun écran.
 */
-
-export function Profil() {
-  return (
-    <>
-      <PageTitre titre="Profil" sousTitre="Lignes favorites, notifications et réglages d’affichage." />
-      <Bientot sprint={3} />
-    </>
-  );
-}
-
 export function PageIntrouvable() {
   return (
     <>

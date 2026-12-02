@@ -12,8 +12,11 @@ export const lignes: Ligne[] = [
   { id: 'b38', mode: 'bus', numero: '38', nom: 'Bus 38', couleur: '#1F1F1F', couleurTexte: '#FFFFFF' },
 ];
 
-/** Lignes favorites de l'utilisateur de démonstration. */
-export const lignesFavorites: string[] = ['m4', 'm6', 'rerb'];
+/** Lignes favorites au premier lancement (ensuite, l'utilisateur les change dans le Profil). */
+export const favorisParDefaut: string[] = ['m4', 'm6', 'rerb'];
+
+/** Lignes pour lesquelles « Me notifier » est activé au départ. */
+export const notificationsParDefaut: string[] = ['m4', 'm6'];
 
 /** Nom court affiché dans les listes, comme sur la maquette : « Ligne 4 », « RER B », « Bus 38 ». */
 export function nomCourt(ligneId: string): string {

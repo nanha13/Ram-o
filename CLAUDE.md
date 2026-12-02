@@ -27,17 +27,22 @@ avec une attention particulière aux personnes à mobilité réduite (PMR).
 (L'entraide entre voyageurs et la messagerie ont été **retirées** du projet.)
 
 ## Choix techniques
+- **Ce n'est pas une démo** : l'appli doit fonctionner de A à Z et être présentée au jury **sur iPhone,
+  comme une vraie application**, sans App Store → appli web **installable** (mise en ligne, puis
+  « Sur l'écran d'accueil » dans Safari, plein écran). Tous les boutons doivent marcher.
+- L'équipe envoie les maquettes des écrans : **les reproduire, ne pas improviser un écran** ; demander si
+  un écran n'a pas de maquette.
 - Application web **mobile d'abord** (largeur de référence 390 px), qui reste propre sur ordinateur
   (contenu centré, largeur max ~480 px).
 - **React + Vite + TypeScript**, **CSS simple** (variables CSS, pas de Tailwind ni autre framework CSS).
-- **Aucune vraie donnée, aucun serveur.** Toutes les données (lignes, perturbations, ascenseurs,
-  personnes, messages) sont inventées et rangées dans `src/data/`.
-  Les noms de lignes et de stations parisiennes (et leurs positions) peuvent être réels ;
-  états, horaires et durées sont fictifs.
+- **Pas de serveur.** Les perturbations, ascenseurs et horaires sont préparés à l'avance dans `src/data/`
+  (noms et positions des lignes et stations réels ; états, horaires et durées inventés).
+  Le profil de l'utilisateur (nom, e-mail, photo) et ses réglages sont **gardés dans le téléphone**.
 - **Carte interactive** : bibliothèque **Leaflet** (`react-leaflet` 4) avec le fond **OpenStreetMap**
   (gratuit, source citée en bas de la carte ; il faut Internet). Composant : `src/components/CarteTrajet.tsx`,
   affiché dans Trajets (pleine largeur) et dans le détail d'un trajet. Tracés : champ `trace` des étapes.
-- Chaque écran affiche discrètement un badge **« Démo · données fictives »**.
+- **Pas de badge « Démo »** (retiré à la demande de l'équipe) ; la mention « exemples préparés pour la
+  présentation » est dans Profil → Confidentialité.
 
 ## Charte graphique (partout)
 | Rôle | Couleur |
@@ -69,7 +74,8 @@ avec une attention particulière aux personnes à mobilité réduite (PMR).
   - boutons et textes en **orange foncé `#C2410C`** (l'orange vif de la maquette n'a pas assez de contraste) ;
   - onglet **Trajets** (pas « Carte ») ;
   - **pas d'Entraide** ; le logo est `public/logo.png` (celui de la maquette n'est plus à jour) ;
-  - la cloche et les exemples de notifications arrivent au sprint 3 (le badge « Démo » est à la place de la cloche) ;
+  - Profil : reproduit la photo de l'équipe, **sans** le logo ni « RAMÉO » en haut ; l'avatar affiche la photo choisie
+    sur le téléphone ou, à défaut, l'initiale dans un rond orange ;
   - les pastilles gardent une petite icône quand aucune grande icône d'état n'est à côté (règle « icône + texte »).
 
 ## Accessibilité (obligatoire)
@@ -94,6 +100,15 @@ avec une attention particulière aux personnes à mobilité réduite (PMR).
   interrupteur « Sans escalier » (masque les trajets impossibles et dit pourquoi), détail des étapes avec
   l'état des ascenseurs, lien depuis une alerte (`/trajets?alerte=a1`). Données : `src/data/itineraires.ts`.
 - Sprint 2 bis (fait) : design aligné sur la maquette, retrait de l'Entraide (barre à 4 onglets).
-- Sprint 3 : Profil — favoris et notifications, réglages d'affichage
-  (les classes CSS `texte-grand`, `contraste-renforce`, `animations-reduites` sur <html> sont déjà prêtes).
+- Sprint 3 (fait) : Profil — lignes favorites modifiables (étoile, « Ajouter une ligne favorite »),
+  « Me notifier » par ligne, réglages d'affichage (texte plus grand, contraste renforcé, réduire les animations).
+  Cloche sur l'Accueil (point orange = nouvelles) → « Exemples de notifications » en bas des Alertes
+  (notifications **simulées**, pas de vraies notifications du téléphone).
+  Préférences partagées par `src/preferences/Preferences.tsx` (contexte React) et mémorisées dans le
+  navigateur (localStorage, clé `rameo-preferences`). Notifications : `src/data/notifications.ts`.
+- Profil refait d'après la photo : carte profil (photo ou initiale, nom, e-mail, « Modifier »),
+  Mes trajets (profil de voyage « J'évite les escaliers » → filtre Accessible des Trajets, favoris,
+  notifications avec jours L…D), Mon activité (signalements → sprint 4), Application (affichage, confidentialité
+  avec « Effacer mes données »). Sous-écrans : `src/pages/ProfilSousEcrans.tsx`.
 - Sprint 4 : Signalements avec photo et suivi.
+- Ensuite : appli installable sur iPhone (manifeste, icône, plein écran, hors ligne) et mise en ligne.

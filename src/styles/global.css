@@ -144,9 +144,6 @@ img {
   gap: 0.5rem;
   padding: calc(1rem + env(safe-area-inset-top)) 1rem 0.25rem;
 }
-.entete--compacte {
-  padding-bottom: 0;
-}
 .entete__marque {
   display: flex;
   align-items: center;
@@ -165,16 +162,6 @@ img {
   border-radius: 0.625rem;
 }
 
-.badge-demo {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--gris);
-  background: var(--blanc);
-  border-radius: 999px;
-  padding: 0.25rem 0.625rem;
-  white-space: nowrap;
-  box-shadow: var(--ombre-legere);
-}
 
 .contenu {
   position: relative;
@@ -1105,4 +1092,492 @@ html.animations-reduites *::after {
 /* Fond OpenStreetMap adouci (couleurs pâles et chaudes, comme sur la maquette) */
 .carte-trajet .leaflet-tile-pane {
   filter: saturate(0.55) sepia(0.12) brightness(1.04);
+}
+
+/* =====================================================================
+   SPRINT 3 : PROFIL, FAVORIS, RÉGLAGES ET NOTIFICATIONS
+   ===================================================================== */
+
+/* --- En-tête de l'Accueil : badge démo + cloche --- */
+.entete__droite {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.cloche {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tactile);
+  height: var(--tactile);
+  color: var(--texte);
+  border-radius: 50%;
+}
+.cloche:hover {
+  background: var(--survol);
+}
+.cloche__point {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 2px var(--fond);
+}
+
+/* --- Petit texte sous un titre de section --- */
+.section__aide {
+  color: var(--texte-doux);
+  font-size: 0.9375rem;
+  margin-top: 0.25rem;
+}
+
+/* --- Titre précédé d'une icône (« Exemples de notifications ») --- */
+.titre-icone {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  scroll-margin-top: 1rem;
+}
+.titre-icone:focus {
+  outline: none;
+}
+
+/* --- Profil : carte d'une ligne favorite (maquette « Mes lignes favorites ») --- */
+.ligne-favorite {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.875rem;
+}
+.ligne-favorite__entete {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.ligne-favorite__entete .pastille-ligne {
+  min-width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.125rem;
+}
+.ligne-favorite__nom {
+  flex: 1;
+  font-size: 1.25rem;
+}
+.ligne-favorite__etoile {
+  color: var(--orange);
+}
+/* Bloc d'état teinté (pêche très pâle) à l'intérieur de la carte */
+.ligne-etat--teinte {
+  background: var(--carte-accent);
+  box-shadow: none;
+}
+
+/* --- Interrupteur (switch) --- */
+.interrupteur {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.375rem 0.25rem;
+  cursor: pointer;
+}
+.interrupteur__icone {
+  display: inline-flex;
+  justify-content: center;
+  width: 1.75rem;
+  flex-shrink: 0;
+  color: var(--texte);
+}
+.interrupteur__texte {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.interrupteur__libelle {
+  font-weight: 700;
+}
+.interrupteur__description {
+  font-size: 0.875rem;
+  color: var(--texte-doux);
+}
+.interrupteur input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 2rem;
+  margin: 0;
+  border-radius: 999px;
+  background: #d9d2cc;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+/* Le rond blanc glisse à droite quand c'est activé */
+.interrupteur input::before {
+  content: '';
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 50%;
+  background: var(--blanc);
+  box-shadow: 0 1px 3px rgba(31, 31, 31, 0.25);
+  transition: transform 0.2s ease;
+}
+.interrupteur input:checked {
+  background: var(--orange-fonce);
+}
+.interrupteur input:checked::before {
+  transform: translateX(1.25rem);
+}
+.interrupteur input:focus-visible {
+  outline: var(--focus);
+  outline-offset: 3px;
+}
+html.contraste-renforce .interrupteur input {
+  border: 2px solid var(--texte);
+}
+/* Le « Me notifier » de la maquette est séparé de l'état par un trait léger */
+.ligne-favorite .interrupteur {
+  border-top: 1px solid var(--separateur);
+  padding-top: 0.625rem;
+}
+
+/* --- Réglages d'affichage : interrupteurs empilés --- */
+.reglages {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 1rem;
+}
+.reglages .interrupteur + .interrupteur {
+  border-top: 1px solid var(--separateur);
+}
+.icone-texte {
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* --- Bouton « + Ajouter une ligne favorite » (pêche, comme sur la maquette) --- */
+.bouton--doux {
+  background: var(--carte-accent);
+  color: var(--orange-fonce);
+  box-shadow: var(--ombre-legere);
+}
+.bouton--doux:hover {
+  background: var(--peche);
+}
+.bouton__plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--peche);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.ajout-ligne {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.liste-ajout {
+  padding: 0.25rem 0.75rem;
+}
+.liste-ajout > li + li {
+  border-top: 1px solid var(--separateur);
+}
+.ligne-a-ajouter {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.25rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.ligne-a-ajouter:hover {
+  background: var(--survol);
+}
+.ligne-a-ajouter__nom {
+  flex: 1;
+  font-weight: 700;
+}
+.ligne-a-ajouter__action {
+  color: var(--orange-fonce);
+  font-weight: 700;
+}
+
+/* --- Exemples de notifications (comme une notification du téléphone) --- */
+.notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--texte);
+  text-decoration: none;
+}
+.notification:hover {
+  background: var(--survol);
+}
+.notification__logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.625rem;
+  flex-shrink: 0;
+}
+.notification__corps {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+.notification__haut {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.notification__app {
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.notification__titre {
+  font-weight: 700;
+}
+.notification__texte {
+  font-size: 0.875rem;
+  color: var(--texte-doux);
+}
+
+
+/* Écrans sans en-tête (tous sauf l'Accueil) : on laisse la place de l'encoche de l'iPhone */
+.contenu--sans-entete {
+  padding-top: calc(1.25rem + env(safe-area-inset-top));
+}
+
+/* =====================================================================
+   PROFIL (d'après la photo de l'équipe)
+   ===================================================================== */
+
+/* --- Carte du profil : avatar, nom, e-mail, « Modifier » --- */
+.carte-profil {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.125rem 1rem;
+}
+.carte-profil__texte {
+  flex: 1;
+  min-width: 0;
+}
+.carte-profil__nom {
+  font-size: 1.375rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.carte-profil__email {
+  color: var(--texte-doux);
+  overflow-wrap: break-word;
+  font-size: 0.875rem;
+}
+
+/* Rond orange avec l'initiale, ou la photo */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--orange-fonce);
+  color: var(--blanc);
+  font-family: var(--police-texte);
+  font-size: 2.25rem;
+  font-weight: 500;
+}
+.avatar--grande {
+  width: 7rem;
+  height: 7rem;
+  font-size: 3.25rem;
+}
+.avatar__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Petit bouton pêche « Modifier » */
+.pilule-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tactile);
+  padding: 0.5rem 1.125rem;
+  border-radius: 999px;
+  background: var(--peche);
+  color: var(--orange-fonce);
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.pilule-action:hover {
+  background: #ffcfb2;
+}
+
+/* --- Groupes de lignes : « Mes trajets », « Mon activité », « Application » --- */
+.titre-groupe {
+  font-size: 1.375rem;
+  padding: 0 0.25rem;
+}
+.liste-profil {
+  padding: 0 0.875rem;
+}
+.liste-profil > li + li {
+  border-top: 1px solid var(--separateur);
+}
+.ligne-profil {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 4.25rem;
+  padding: 0.625rem 0;
+  color: var(--texte);
+  text-decoration: none;
+}
+.ligne-profil > svg {
+  flex-shrink: 0;
+}
+a.carte.ligne-profil {
+  padding: 0.75rem 0.875rem;
+}
+.ligne-profil:hover .ligne-profil__titre {
+  text-decoration: underline;
+}
+/* Carré pêche arrondi avec l'icône orange */
+.ligne-profil__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border-radius: 0.875rem;
+  background: var(--carte-accent);
+  color: var(--orange-fonce);
+}
+.ligne-profil__texte {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ligne-profil__titre {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+.ligne-profil__sous-titre {
+  color: var(--texte-doux);
+}
+
+/* --- Formulaire « Modifier mon profil » --- */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.formulaire__photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+.formulaire__photo-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.formulaire__erreur {
+  color: var(--rouge-texte);
+  font-weight: 600;
+  text-align: center;
+}
+.champ-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.champ-texte label {
+  font-weight: 700;
+}
+.champ-texte input {
+  min-height: 3rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--champ-bord);
+  border-radius: var(--rayon-petit);
+  background: var(--blanc);
+  color: var(--texte);
+  font: inherit;
+  font-size: 1rem; /* 16 px minimum : sinon l'iPhone zoome tout seul sur le champ */
+  box-shadow: var(--ombre-legere);
+}
+html.contraste-renforce .champ-texte input {
+  border: 2px solid var(--texte);
+}
+
+/* --- Jours de notification (L Ma Me J V S D) --- */
+.jours {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.375rem;
+}
+.jour {
+  min-height: var(--tactile);
+  border: 0;
+  border-radius: 999px;
+  background: var(--blanc);
+  color: var(--texte);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--ombre-legere);
+}
+/* Jour choisi : fond orange foncé + texte blanc en gras (et annoncé « enfoncé » au lecteur d'écran) */
+.jour[aria-pressed='true'] {
+  background: var(--orange-fonce);
+  color: var(--blanc);
+  font-weight: 800;
+}
+html.contraste-renforce .jour {
+  border: 2px solid var(--texte);
+}
+
+/* --- Confidentialité --- */
+.texte-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.texte-info p {
+  color: var(--texte-doux);
+}
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: var(--rouge-fond);
 }

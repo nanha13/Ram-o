@@ -4,7 +4,17 @@ import { Accueil } from './pages/Accueil';
 import { AlerteDetail } from './pages/AlerteDetail';
 import { Alertes } from './pages/Alertes';
 import { ItineraireDetail } from './pages/ItineraireDetail';
-import { PageIntrouvable, Profil } from './pages/Provisoires';
+import { Profil } from './pages/Profil';
+import {
+  ProfilAffichage,
+  ProfilConfidentialite,
+  ProfilFavoris,
+  ProfilModifier,
+  ProfilNotifications,
+  ProfilSignalements,
+  ProfilVoyage,
+} from './pages/ProfilSousEcrans';
+import { PageIntrouvable } from './pages/Provisoires';
 import { Trajets } from './pages/Trajets';
 
 /*
@@ -22,6 +32,13 @@ export function App() {
           <Route path="/alertes" element={<Alertes />} />
           <Route path="/alertes/:id" element={<AlerteDetail />} />
           <Route path="/profil" element={<Profil />} />
+          <Route path="/profil/modifier" element={<ProfilModifier />} />
+          <Route path="/profil/voyage" element={<ProfilVoyage />} />
+          <Route path="/profil/favoris" element={<ProfilFavoris />} />
+          <Route path="/profil/notifications" element={<ProfilNotifications />} />
+          <Route path="/profil/affichage" element={<ProfilAffichage />} />
+          <Route path="/profil/confidentialite" element={<ProfilConfidentialite />} />
+          <Route path="/profil/signalements" element={<ProfilSignalements />} />
           <Route path="*" element={<PageIntrouvable />} />
         </Route>
       </Routes>

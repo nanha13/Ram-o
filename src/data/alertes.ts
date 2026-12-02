@@ -138,6 +138,19 @@ export function sousTitreAlerte(alerte: Alerte): string | undefined {
   return `Station ${station?.nom} – ${alerte.lignes.map(nomCourt).join(', ')}`;
 }
 
+/** Alertes de TRAFIC en cours (sans les ascenseurs, sans les alertes « ce soir »). */
+export function alertesTraficEnCours(): Alerte[] {
+  return alertes.filter((a) => a.type !== 'ascenseur' && a.etat !== 'ok' && estEnCours(a));
+}
+
+/** La plus importante alerte de trafic en cours sur une ligne (utilisée par l'Accueil et le Profil). */
+export function alerteTraficDeLaLigne(ligneId: string): Alerte | undefined {
+  const priorite = { perturbe: 0, incertain: 1, ok: 2 };
+  return alertesTraficEnCours()
+    .filter((a) => a.lignes.includes(ligneId))
+    .sort((a, b) => priorite[a.etat] - priorite[b.etat])[0];
+}
+
 /** Alertes qui concernent une ligne donnée. */
 export function alertesDeLaLigne(ligneId: string): Alerte[] {
   return alertes.filter((alerte) => alerte.lignes.includes(ligneId));
