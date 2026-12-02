@@ -91,7 +91,8 @@ avec une attention particulière aux personnes à mobilité réduite (PMR).
 - `npm install` : installer les dépendances (une seule fois)
 - `npm run dev` : lancer l'application en local (http://localhost:5173)
 - `npm run telephone` : la rendre accessible depuis un téléphone sur le même Wi-Fi
-- `npm run build` : vérifier que tout compile
+- `npm run build` : vérifier que tout compile (et fabriquer la version mise en ligne, dans `dist/`)
+- `npx vite preview` : essayer en local la version finale (hors ligne compris), sur http://localhost:4173
 
 ## Avancement
 - Sprint 1 (fait) : structure + barre à 5 onglets, Accueil, Alertes (liste filtrable + détail).
@@ -116,4 +117,9 @@ avec une attention particulière aux personnes à mobilité réduite (PMR).
   Pas de serveur : le suivi avance tout seul (pris en charge après 1 min, résolu après 5 min).
   Un signalement d'exemple est présent au départ. Données : `src/data/signalements.ts`,
   mémoire : `src/preferences/Signalements.tsx` (localStorage, clé `rameo-signalements`).
-- Ensuite : appli installable sur iPhone (manifeste, icône, plein écran, hors ligne) et mise en ligne.
+- Appli installable (fait) : `vite-plugin-pwa` dans `vite.config.ts` (manifeste « RAMÉO », plein écran,
+  service worker hors ligne + cache des polices et des morceaux de carte vus), icônes `public/apple-touch-icon.png`,
+  `icone-192.png`, `icone-512.png` (fond orange opaque), balises iPhone dans `index.html`.
+  Mise en ligne sur **Vercel** relié au dépôt GitHub : chaque `git push` met l'appli à jour ;
+  `vercel.json` renvoie toutes les adresses vers `index.html`. Sur iPhone : Safari → Partager →
+  « Sur l'écran d'accueil ».

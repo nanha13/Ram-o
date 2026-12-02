@@ -1855,3 +1855,34 @@ html.contraste-renforce .signalement__champ {
   font-size: 0.875rem;
   color: var(--texte-doux);
 }
+
+/* =====================================================================
+   APPLI INSTALLÉE SUR IPHONE : petits détails pour ressembler à une vraie appli
+   ===================================================================== */
+
+/* Pas de flash gris quand on touche un bouton ou un lien (le contour clavier reste visible) */
+a,
+button,
+label,
+select,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Sur un téléphone, l'appli occupe tout l'écran : quand on tire la page vers le bas,
+   on voit la même couleur que l'appli (et pas le fond pêche prévu pour l'ordinateur). */
+@media (max-width: 480px) {
+  html,
+  body {
+    background: var(--fond);
+  }
+  .app {
+    box-shadow: none;
+  }
+}
+
+/* Les textes de la barre d'onglets ne se sélectionnent pas par un appui long */
+.barre-onglets {
+  -webkit-user-select: none;
+  user-select: none;
+}
